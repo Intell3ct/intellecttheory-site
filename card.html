@@ -11,15 +11,16 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Helvetica Neue", Arial, sans-serif;
-    background:
-      radial-gradient(620px 440px at 50% 16%, rgba(174,214,201,0.55), rgba(174,214,201,0) 70%),
-      radial-gradient(rgba(29,26,22,0.055) 1px, transparent 1.4px),
-      linear-gradient(165deg, #eef7f3 0%, #f7f5f1 55%, #f0eadf 100%);
-    background-size: auto, 22px 22px, auto;
+    background: linear-gradient(168deg, #f2faf6 0%, #ddefe4 52%, #c9e9de 100%);
     color: #1d1a16;
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     padding: 1.25rem;
   }
+  .bg-art {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  main.card { position: relative; z-index: 1; }
   .card {
     background: #fff; border: 1px solid #e9e2d8; border-radius: 18px;
     max-width: 420px; width: 100%; padding: 1.75rem 1.5rem 1.4rem;
@@ -62,6 +63,14 @@
 </style>
 </head>
 <body>
+  <svg class="bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#22604c" stroke-linecap="round">
+      <path d="M-20,300 C200,225 400,360 660,295 C920,230 1150,330 1460,255" stroke-width="2" opacity="0.16"/>
+      <path d="M-20,430 C230,350 470,500 740,420 C1010,345 1220,455 1460,385" stroke-width="2" opacity="0.22"/>
+      <path d="M-20,565 C250,480 510,625 800,540 C1090,460 1250,570 1460,495" stroke-width="2.25" opacity="0.30"/>
+      <path d="M-20,700 C260,615 540,745 850,665 C1130,595 1280,690 1460,630 L1460,920 L-20,920 Z" fill="rgba(127,191,174,0.28)" stroke-width="2" opacity="0.55"/>
+    </g>
+  </svg>
   <main class="card">
     <span class="badge">Websites for Local Businesses<br>Sitios Web para Negocios Locales</span>
     <h1><img class="logo" src="images/brand-script-teal.png" alt="IntellectTheory"></h1>
