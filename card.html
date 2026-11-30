@@ -11,14 +11,19 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Helvetica Neue", Arial, sans-serif;
-    background: #f7f5f1; color: #1d1a16;
+    background:
+      radial-gradient(620px 440px at 50% 16%, rgba(174,214,201,0.55), rgba(174,214,201,0) 70%),
+      radial-gradient(rgba(29,26,22,0.055) 1px, transparent 1.4px),
+      linear-gradient(165deg, #eef7f3 0%, #f7f5f1 55%, #f0eadf 100%);
+    background-size: auto, 22px 22px, auto;
+    color: #1d1a16;
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     padding: 1.25rem;
   }
   .card {
     background: #fff; border: 1px solid #e9e2d8; border-radius: 18px;
     max-width: 420px; width: 100%; padding: 1.75rem 1.5rem 1.4rem;
-    text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    text-align: center; box-shadow: 0 18px 42px rgba(29,26,22,0.13);
   }
   .badge {
     display: inline-block; background: #aed6c9; color: #1d1a16;
@@ -66,7 +71,7 @@
     <a class="btn" href="sms:+14159422233">💬 Text · Mensaje de texto</a>
     <a class="btn" href="mailto:websites@intellecttheory.com">✉️ Email · Correo<br><strong>websites@intellecttheory.com</strong></a>
     <a class="btn save" href="card.vcf" download>➕ Save Contact · Guardar Contacto</a>
-    <p class="foot">Website build $550 · Care plans from $39/mo<br>Creación del sitio $550 · Planes desde $39/mes</p>
+    <p class="foot">Website builds $800–$1,300 · Care plans from $39/mo<br>Creación del sitio $800–$1,300 · Planes desde $39/mes</p>
   </main>
 </body>
 </html>
