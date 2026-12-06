@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- HOW TO MAKE A NEW POST PAGE
+       1. Copy this file and rename it, e.g. posts/my-new-post.html
+          (lowercase, dashes instead of spaces).
+       2. Replace How Intellect Theory's Taste Moved: Ten Years of Listening, Mapped (spots: <title>, meta description, og:title,
+          twitter:title, <h1>), my-listening-graph (spots: canonical href, og:url),
+          TAG (Photos / Thoughts / Travel), and the date (both the
+          datetime="YYYY-MM-DD" and the human-readable date).
+       3. Write a 1-2 sentence I pulled my Apple Music Replay and Spotify Wrapped history, 2016 to 2026, and built one interactive graph of how my taste actually changed. Kendrick, FKJ, banda, a full rock year, all of it. (meta description,
+          og:description, twitter:description) — this is what Google
+          and link previews show. Replace listening-graph.png with your photo
+          filename (og:image, twitter:image).
+       4. Replace the example body between the POST BODY markers with
+          your photos and words.
+       5. On index.html, add a card for the post (copy any CARD block)
+          and point its "Read more" link at posts/my-new-post.html.
+       6. URL RULE (standing, do not break): canonical, og:url, and the
+          sitemap.xml entry for every page are ALWAYS extensionless
+          (https://intellecttheory.com/posts/my-new-post — no .html).
+          Cloudflare 308-redirects .html to extensionless, and .html
+          in canonicals/sitemap caused Search Console "Page with
+          redirect" indexing warnings (fixed sitewide 2026-10-12).
+          Only file links in hrefs keep .html.
+       Bump ?v=3 to ?v=4 etc. in the stylesheet link below AND in
+       index.html whenever you change css/styles.css — it defeats
+       stale caching so visitors see the new styles right away. -->
+  <meta name="description" content="I pulled my Apple Music Replay and Spotify Wrapped history, 2016 to 2026, and built one interactive graph of how my taste actually changed. Kendrick, FKJ, banda, a full rock year, all of it.">
+  <link rel="canonical" href="https://intellecttheory.com/posts/my-listening-graph">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Intellect Theory">
+  <meta property="og:title" content="How My Taste Moved: Ten Years of Listening, Mapped — Intellect Theory">
+  <meta property="og:description" content="I pulled my Apple Music Replay and Spotify Wrapped history, 2016 to 2026, and built one interactive graph of how my taste actually changed. Kendrick, FKJ, banda, a full rock year, all of it.">
+  <meta property="og:url" content="https://intellecttheory.com/posts/my-listening-graph">
+  <meta property="og:image" content="https://intellecttheory.com/images/listening-graph.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How My Taste Moved: Ten Years of Listening, Mapped — Intellect Theory">
+  <meta name="twitter:description" content="I pulled my Apple Music Replay and Spotify Wrapped history, 2016 to 2026, and built one interactive graph of how my taste actually changed. Kendrick, FKJ, banda, a full rock year, all of it.">
+  <meta name="twitter:image" content="https://intellecttheory.com/images/listening-graph.png">
+  <title>How My Taste Moved: Ten Years of Listening, Mapped — Intellect Theory</title>
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg">
+  <link rel="stylesheet" href="../css/styles.css?v=122">
+<style>
+.lgraph *{box-sizing:border-box}
+.lgraph html{scroll-behavior:smooth}
+.lgraph{background:#08080b;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:0;
+   background-image:radial-gradient(1100px 480px at 12% -80px, rgba(255,77,77,.13), transparent 60%),radial-gradient(900px 420px at 92% 30px, rgba(95,212,255,.10), transparent 60%)}
+.lgraph .layout{display:flex;gap:26px;max-width:1460px;margin:0 auto;padding:36px 24px 56px;align-items:flex-start}
+.lgraph aside{width:302px;flex:none;position:sticky;top:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px 20px}
+.lgraph aside h2{font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:#9d9da5;margin:22px 0 10px}
+.lgraph aside h2:first-child{margin-top:0}
+.lgraph .gbrand{font-size:21px;font-weight:800;line-height:1.15}
+.lgraph .gbrand span{background:linear-gradient(92deg,#ff4d4d,#f5a65b 45%,#5fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lgraph .total b{display:block;font-size:34px;letter-spacing:-.02em}
+.lgraph .total span{color:#9d9da5;font-size:13.5px}
+.lgraph .srow{display:flex;align-items:center;padding:5px 0;font-size:14.5px}
+.lgraph .srank{width:18px;color:#77777f;font-weight:700}
+.lgraph .syear{width:44px;color:#c9c9cf;font-weight:700}
+.lgraph .sname{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgraph .smin{font-variant-numeric:tabular-nums;font-weight:700}
+.lgraph .sbar{height:5px;background:rgba(255,255,255,.07);border-radius:3px;margin:1px 0 7px 18px;overflow:hidden}
+.lgraph .sbar i{display:block;height:100%;border-radius:3px}
+.lgraph .songbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.45}
+.lgraph .songbox b{display:block;font-size:16px}
+.lgraph main{flex:1;min-width:0}
+.lgraph .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;color:#ff6b6b;font-weight:700;margin:2px 0 10px}
+.lgraph h1{font-size:clamp(36px,4.6vw,54px);line-height:1.02;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+.lgraph h1 .grad{background:linear-gradient(92deg,#ff4d4d,#f5a65b 45%,#5fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lgraph .sub{color:#b9b9c0;font-size:17px;line-height:1.5;max-width:760px;margin:0 0 24px}
+.lgraph h2.sec{font-size:25px;margin:36px 0 8px;font-weight:750;letter-spacing:-.01em}
+.lgraph .h2sub{color:#9d9da5;font-size:15px;margin:0 0 14px}
+.lgraph .panel{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:20px 16px 10px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.lgraph .panel p{color:#f5f5f7}
+.lgraph .cap{color:#83838b;font-size:13.5px;padding:8px 6px 10px;line-height:1.45}
+.lgraph #pills{display:flex;flex-wrap:wrap;gap:8px;margin:2px 2px 14px}
+.lgraph .pill{appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#e8e8ea;border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .18s ease;display:inline-flex;align-items:center}
+.lgraph .pill:hover{border-color:rgba(255,255,255,.35);transform:translateY(-1px)}
+.lgraph .pill.on{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.45);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.lgraph .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;flex:none}
+.lgraph #mine{width:100%;height:auto;display:block}
+.lgraph .era{display:flex;gap:12px;flex-wrap:wrap}
+.lgraph .era div{flex:1;min-width:190px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--c,#444);border-radius:14px;padding:13px 15px}
+.lgraph .era b{display:block;font-size:15.5px;margin-bottom:4px}
+.lgraph .era span{color:#9d9da5;font-size:13.5px;line-height:1.45;display:block}
+.lgraph .growser{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.lgraph .gyear{width:52px;font-size:19px;font-weight:800;flex:none}
+.lgraph .gribbon{flex:1;display:flex;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.lgraph .gblock{padding:13px 14px;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgraph .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lgraph .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:15px 17px}
+.lgraph .card h3{margin:0 0 8px;font-size:21px}
+.lgraph .card ul{list-style:none;margin:0;padding:0}
+.lgraph .card li{display:flex;align-items:center;padding:3.5px 0;font-size:15px}
+.lgraph .card li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.lgraph .card li.none{color:#83838b}
+.lgraph .note{color:#9d9da5;font-size:13.5px;margin:10px 0 2px}
+@media (max-width:900px){.lgraph .layout{flex-direction:column;align-items:stretch}
+.lgraph aside{width:100%;position:static}
+.lgraph main{width:100%;min-width:0}
+.lgraph svg{max-width:100%}
+ }
+.lgraph .seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px;gap:4px;margin:2px 0 10px}
+.lgraph .segbtn{appearance:none;border:0;background:transparent;color:#c9c9cf;border-radius:999px;padding:9px 22px;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s ease}
+.lgraph .segbtn:hover{color:#fff}
+.lgraph .segbtn.on{background:#f5f5f7;color:#101014}
+
+
+.lgraph{border-radius:22px;overflow:hidden;margin:26px 0}
+.disclaimer{border:2px solid #b3541e;background:#fdf3e7;color:#5b3413;border-radius:14px;padding:16px 18px;margin:22px 0;font-size:17px;line-height:1.55}
+.disclaimer b{color:#8a4416}
+
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How My Taste Moved: Ten Years of Listening, Mapped",
+  "description": "I pulled my Apple Music Replay and Spotify Wrapped history, 2016 to 2026, and built one interactive graph of how my taste actually changed. Kendrick, FKJ, banda, a full rock year, all of it.",
+  "datePublished": "2026-12-03",
+  "author": {
+    "@type": "Organization",
+    "name": "Intellect Theory",
+    "url": "https://intellecttheory.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Intellect Theory",
+    "url": "https://intellecttheory.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://intellecttheory.com/images/optimized/logo-800.webp"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://intellecttheory.com/posts/my-listening-graph"
+  },
+  "image": "https://intellecttheory.com/images/listening-graph.png"
+}
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ================= HEADER (same on every page) ================= -->
+  <header class="site-header">
+    <nav class="nav-left">
+      <a href="../index.html#posts">Posts</a>
+      <a href="../the-wall.html">The Wall</a>
+    </nav>
+    <a class="brand" href="../index.html"><img width="982" height="904" class="brand-text" src="../images/brand-script.png" alt="Intellect Theory" loading="lazy" decoding="async"></a>
+    <nav class="nav-right">
+      <a href="../archive.html">Archive</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="post-page">
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+
+    <article class="post">
+      <span class="tag">Entertainment</span>
+      <h1>How My Taste Moved: Ten Years of Listening, Mapped</h1>
+      <time datetime="2026-12-03">December 3, 2026</time>
+
+      <p>I did a thing. I got curious about what ten years of listening actually looks like, so I pulled my Apple Music Replay history and my Spotify Wrapped lists, 2016 through 2026, and built one big interactive graph out of it. Every artist I ran into the ground, every era, every hard left turn. It's all in there, and you can play with it.</p>
+
+<div class="disclaimer"><b>Before you dig in: this is not the full picture yet.</b> What you're looking at is built from Replay and Wrapped summaries. I have requested the complete tallies from both Apple and Spotify, the full exports with every play counted, and I'm still waiting on them. Apple says up to about a week, Spotify says up to 30 days. When those land I will update the numbers here, and the Spotify years, which right now only have ranked songs and no minutes, will get their real minutes too. Think of this as the honest draft, not the final count.</div>
+
+<p>Some of it I expected. Kendrick is my most listened artist of all time and it isn't close. Some of it I did not. I had a full rock year in 2017. Banda does not really show up until 2021 and then it just takes over whole years. And FKJ might be the most consistent artist in my whole library, heavy on Spotify in the early years, still in my Apple top 10s in 2026. Eight years of that guy.</p>
+
+<p>Tap the toggle to see Apple, Spotify, or both. Tap artist names to draw their lines. 2022 gets two cards because I was on both apps that year, and no, the units never get mixed together. Apple is minutes, Spotify is songs in my top 100, and I kept them honest.</p>
+
+<div class="lgraph">
+<div class="layout">
+<aside>
+ <div class="gbrand">Intellect Theory's<br><span>Listening Graph</span></div>
+ <div data-plat="apple"><h2>Apple all time · since 2018</h2>
+ <div class="total"><b>74,225+</b><span>minutes listened (~51 days)</span></div>
+ <h2>Top artists of all time · Apple</h2>
+<div class="srow"><span class="srank">1</span><span class="dot" style="background:#ff4d4d"></span><span class="sname">Kendrick Lamar</span><span class="smin">7,277</span></div><div class="sbar"><i style="width:100%;background:#ff4d4d"></i></div><div class="srow"><span class="srank">2</span><span class="dot" style="background:#f5a65b"></span><span class="sname">J. Cole</span><span class="smin">3,048</span></div><div class="sbar"><i style="width:42%;background:#f5a65b"></i></div><div class="srow"><span class="srank">3</span><span class="dot" style="background:#a06bff"></span><span class="sname">Post Malone</span><span class="smin">2,402</span></div><div class="sbar"><i style="width:33%;background:#a06bff"></i></div><div class="srow"><span class="srank">4</span><span class="dot" style="background:#2fd4c4"></span><span class="sname">FKJ</span><span class="smin">1,055</span></div><div class="sbar"><i style="width:14%;background:#2fd4c4"></i></div><div class="srow"><span class="srank">5</span><span class="dot" style="background:#5b8cff"></span><span class="sname">6LACK</span><span class="smin">1,017</span></div><div class="sbar"><i style="width:14%;background:#5b8cff"></i></div>
+ <h2>#1 song of all time</h2>
+ <div class="songbox"><b>"Adiós Amor" — Christian Nodal</b>179 plays · my real #1. "The Action" has 234 on paper, but I kept it out of this spot because autoplay inflated that count and it overinflated my numbers.</div>
+ <h2>#1 artist each year · Apple</h2>
+<div class="srow"><span class="syear">2018</span><span class="sname">Post Malone</span><span class="smin">2,184</span></div><div class="srow"><span class="syear">2022</span><span class="sname">Banda MS</span><span class="smin">247</span></div><div class="srow"><span class="syear">2023</span><span class="sname">J. Cole</span><span class="smin">441</span></div><div class="srow"><span class="syear">2024</span><span class="sname">Kendrick Lamar</span><span class="smin">3,407</span></div><div class="srow"><span class="syear">2025</span><span class="sname">Kendrick Lamar</span><span class="smin">1,986</span></div><div class="srow"><span class="syear">2026</span><span class="sname">Kendrick Lamar</span><span class="smin">539</span></div>
+ </div><h2>About the data</h2>
+ <div class="songbox">My Apple Music Replay covers 2018 and 2022–2026, plus All Time. My Spotify Wrapped lists cover 2016–2026 (ranked songs, no minutes) and fill the 2019–2021 Apple gap.</div>
+</aside>
+<main>
+<p class="kicker">Apple Music + Spotify · 2016 — 2026</p>
+<h1>How Intellect Theory's taste <span class="grad">moved.</span></h1>
+<p class="sub">Tap artists to draw my lines and watch the minutes rise and fall year by year. Then my eras, the genre ribbons, and the year stacks. Flip the toggle under the title to see Apple, Spotify, or both.</p>
+
+<div class="seg" role="group" aria-label="Platform"><button class="segbtn" data-m="apple">Apple</button><button class="segbtn" data-m="spotify">Spotify</button><button class="segbtn on" data-m="both">Both</button></div>
+<div data-plat="apple"><h2 class="sec">Track an artist</h2>
+<p class="h2sub">Tap names to compare my years. Lines fill with color underneath, Obscurify-style; the numbers stay tidy, dashboard-style.</p>
+<div class="panel"><div id="pills"><button class="pill" data-a="Kendrick Lamar"><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar</button><button class="pill" data-a="J. Cole"><span class="dot" style="background:#f5a65b"></span>J. Cole</button><button class="pill" data-a="Post Malone"><span class="dot" style="background:#a06bff"></span>Post Malone</button><button class="pill" data-a="FKJ"><span class="dot" style="background:#2fd4c4"></span>FKJ</button><button class="pill" data-a="Christian Nodal"><span class="dot" style="background:#ff3860"></span>Christian Nodal</button><button class="pill" data-a="Frank Sinatra"><span class="dot" style="background:#9aa7b8"></span>Frank Sinatra</button><button class="pill" data-a="Banda MS"><span class="dot" style="background:#ffd23e"></span>Banda MS</button><button class="pill" data-a="6LACK"><span class="dot" style="background:#5b8cff"></span>6LACK</button><button class="pill" data-a="Grupo Firme"><span class="dot" style="background:#e07b39"></span>Grupo Firme</button><button class="pill" data-a="Living Legends"><span class="dot" style="background:#ff5f9e"></span>Living Legends</button><button class="pill" data-a="Fuerza Regida"><span class="dot" style="background:#7fb069"></span>Fuerza Regida</button><button class="pill" data-a="Sleep Token"><span class="dot" style="background:#5fd4ff"></span>Sleep Token</button><button class="pill" data-a="Santa Fe Klan"><span class="dot" style="background:#f0b35e"></span>Santa Fe Klan</button><button class="pill" data-a="Eminem"><span class="dot" style="background:#d5dbe3"></span>Eminem</button><button class="pill" data-a="ScHoolboy Q"><span class="dot" style="background:#38c6e8"></span>ScHoolboy Q</button><button class="pill" data-a="SZA"><span class="dot" style="background:#ff9770"></span>SZA</button><button class="pill" data-a="Isaiah Rashad"><span class="dot" style="background:#4ea8de"></span>Isaiah Rashad</button><button class="pill" data-a="Little Village"><span class="dot" style="background:#8dff9e"></span>Little Village</button><button class="pill" data-a="Carín León"><span class="dot" style="background:#fb8500"></span>Carín León</button><button class="pill" data-a="Maluma"><span class="dot" style="background:#ffe14d"></span>Maluma</button><button class="pill" data-a="Zoe Osama"><span class="dot" style="background:#bc4749"></span>Zoe Osama</button><button class="pill" data-a="Daniel Caesar"><span class="dot" style="background:#606c38"></span>Daniel Caesar</button><button class="pill" data-a="LINKIN PARK"><span class="dot" style="background:#e04fd0"></span>LINKIN PARK</button><button class="pill" data-a="Daryl Hall & John Oates"><span class="dot" style="background:#90e0ef"></span>Daryl Hall & John Oates</button><button class="pill" data-a="Catalyst Bars"><span class="dot" style="background:#ced4da"></span>Catalyst Bars</button><button class="pill" data-a="J. Stalin"><span class="dot" style="background:#ffb703"></span>J. Stalin</button><button class="pill" data-a="Eagles"><span class="dot" style="background:#d9c5a0"></span>Eagles</button><button class="pill" data-a="Tha Mexakinz"><span class="dot" style="background:#ff8a3d"></span>Tha Mexakinz</button><button class="pill" data-a="The Black Keys"><span class="dot" style="background:#6c757d"></span>The Black Keys</button><button class="pill" data-a="ODESZA"><span class="dot" style="background:#fb8500"></span>ODESZA</button><button class="pill" data-a="Childish Gambino"><span class="dot" style="background:#e5989b"></span>Childish Gambino</button><button class="pill" data-a="Logic"><span class="dot" style="background:#84a98c"></span>Logic</button><button class="pill" data-a="El de La Guitarra"><span class="dot" style="background:#f4a261"></span>El de La Guitarra</button><button class="pill" data-a="Peso Pluma"><span class="dot" style="background:#c9184a"></span>Peso Pluma</button><button class="pill" data-a="JID"><span class="dot" style="background:#f3722c"></span>JID</button><button class="pill" data-a="Midnight Syndicate"><span class="dot" style="background:#8a9a5b"></span>Midnight Syndicate</button><button class="pill" data-a="Banda Pelillos"><span class="dot" style="background:#2a9d8f"></span>Banda Pelillos</button><button class="pill" data-a="LP"><span class="dot" style="background:#e9c46a"></span>LP</button><button class="pill" data-a="The Weeknd"><span class="dot" style="background:#457b9d"></span>The Weeknd</button><button class="pill" data-a="Tom Waits"><span class="dot" style="background:#bc6c25"></span>Tom Waits</button><button class="pill" data-a="Cartel de Santa"><span class="dot" style="background:#606c38"></span>Cartel de Santa</button><button class="pill" data-a="Lighter Shade of Brown"><span class="dot" style="background:#dda15e"></span>Lighter Shade of Brown</button><button class="pill" data-a="Trivium"><span class="dot" style="background:#9d4edd"></span>Trivium</button><button class="pill" data-a="Drake"><span class="dot" style="background:#577590"></span>Drake</button><button class="pill" data-a="YUNGBLUD"><span class="dot" style="background:#386641"></span>YUNGBLUD</button><button class="pill" data-a="Thee Sinseers"><span class="dot" style="background:#3d405b"></span>Thee Sinseers</button><button class="pill" data-a="El Fantasma"><span class="dot" style="background:#74c69d"></span>El Fantasma</button><button class="pill" data-a="Migos"><span class="dot" style="background:#f94144"></span>Migos</button><button class="pill" data-a="Cage the Elephant"><span class="dot" style="background:#43aa8b"></span>Cage the Elephant</button><button class="pill" data-a="Los Bunkers"><span class="dot" style="background:#6a994e"></span>Los Bunkers</button><button class="pill" data-a="Ab-Soul"><span class="dot" style="background:#a7c957"></span>Ab-Soul</button><button class="pill" data-a="Masego"><span class="dot" style="background:#e07a5f"></span>Masego</button><button class="pill" data-a="Jay Worthy"><span class="dot" style="background:#f2cc8f"></span>Jay Worthy</button><button class="pill" data-a="Sick Jacken"><span class="dot" style="background:#f4a261"></span>Sick Jacken</button><button class="pill" data-a="Larry June"><span class="dot" style="background:#81b29a"></span>Larry June</button><button class="pill" data-a="Grupo Frontera"><span class="dot" style="background:#588157"></span>Grupo Frontera</button><button class="pill" data-a="311"><span class="dot" style="background:#2a9d8f"></span>311</button><button class="pill" data-a="Nujabes"><span class="dot" style="background:#95d5b2"></span>Nujabes</button><button class="pill" data-a="Lenin Ramírez"><span class="dot" style="background:#90be6d"></span>Lenin Ramírez</button><button class="pill" data-a="Joey Quinones"><span class="dot" style="background:#e9c46a"></span>Joey Quinones</button><button class="pill" data-a="Neton Vega"><span class="dot" style="background:#457b9d"></span>Neton Vega</button><button class="pill" data-a="Edén Muñoz"><span class="dot" style="background:#118ab2"></span>Edén Muñoz</button><button class="pill" data-a="Gerardo Coronel"><span class="dot" style="background:#073b4c"></span>Gerardo Coronel</button><button class="pill" data-a="xander."><span class="dot" style="background:#ffd166"></span>xander.</button><button class="pill" data-a="Soren Sostrom"><span class="dot" style="background:#8ecae6"></span>Soren Sostrom</button><button class="pill" data-a="Eslabon Armado"><span class="dot" style="background:#219ebc"></span>Eslabon Armado</button><button class="pill" data-a="Nina Simone"><span class="dot" style="background:#b388ff"></span>Nina Simone</button><button class="pill" data-a="Natanael Cano"><span class="dot" style="background:#023047"></span>Natanael Cano</button><button class="pill" data-a="Billie Eilish"><span class="dot" style="background:#80ffdb"></span>Billie Eilish</button><button class="pill" data-a="Chuy Lizárraga"><span class="dot" style="background:#f8961e"></span>Chuy Lizárraga</button><button class="pill" data-a="Los Dos Carnales"><span class="dot" style="background:#7209b7"></span>Los Dos Carnales</button><button class="pill" data-a="Banda El Recodo"><span class="dot" style="background:#3a0ca3"></span>Banda El Recodo</button><button class="pill" data-a="Luis R Conriquez"><span class="dot" style="background:#4361ee"></span>Luis R Conriquez</button><button class="pill" data-a="((( O )))"><span class="dot" style="background:#4cc9f0"></span>((( O )))</button><button class="pill" data-a="Julión Álvarez"><span class="dot" style="background:#ef476f"></span>Julión Álvarez</button><button class="pill" data-a="Gerardo Ortiz"><span class="dot" style="background:#06d6a0"></span>Gerardo Ortiz</button></div><svg id="mine" viewBox="0 0 1180 430"></svg>
+<p class="cap">A dot appears only in years where Replay put the artist in my top artists, so a gap means "not top tier that year," not zero minutes. This chart runs on my Apple minutes only (2018, 2022–2026). My Spotify lists are ranked songs with no minutes, so they live in the year cards below, not on this chart.</p></div>
+
+</div><div data-plat="apple"><h2 class="sec">The big movers</h2>
+<p class="h2sub">The six lines that tell my story, no tapping needed. Christian Nodal is in my top 10 every single year from 2022 to 2026, so he earned his line.</p>
+<div class="panel"><svg viewBox="0 0 1180 430" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+<line x1="70" y1="384" x2="1150" y2="384" stroke="#232329"/>
+<text x="62" y="388" fill="#77777f" font-size="13" text-anchor="end">0</text>
+<line x1="70" y1="325" x2="1150" y2="325" stroke="#232329"/>
+<text x="62" y="329" fill="#77777f" font-size="13" text-anchor="end">600</text>
+<line x1="70" y1="266" x2="1150" y2="266" stroke="#232329"/>
+<text x="62" y="270" fill="#77777f" font-size="13" text-anchor="end">1,200</text>
+<line x1="70" y1="207" x2="1150" y2="207" stroke="#232329"/>
+<text x="62" y="211" fill="#77777f" font-size="13" text-anchor="end">1,800</text>
+<line x1="70" y1="148" x2="1150" y2="148" stroke="#232329"/>
+<text x="62" y="152" fill="#77777f" font-size="13" text-anchor="end">2,400</text>
+<line x1="70" y1="89" x2="1150" y2="89" stroke="#232329"/>
+<text x="62" y="93" fill="#77777f" font-size="13" text-anchor="end">3,000</text>
+<line x1="70" y1="30" x2="1150" y2="30" stroke="#232329"/>
+<text x="62" y="34" fill="#77777f" font-size="13" text-anchor="end">3,600</text>
+<text x="70" y="414" fill="#e8e8ea" font-size="17" font-weight="700" text-anchor="middle">2018</text>
+<text x="286" y="414" fill="#e8e8ea" font-size="17" font-weight="700" text-anchor="middle">2022</text>
+<text x="502" y="414" fill="#e8e8ea" font-size="17" font-weight="700" text-anchor="middle">2023</text>
+<text x="718" y="414" fill="#e8e8ea" font-size="17" font-weight="700" text-anchor="middle">2024</text>
+<text x="934" y="414" fill="#e8e8ea" font-size="17" font-weight="700" text-anchor="middle">2025</text>
+<text x="1150" y="414" fill="#e8e8ea" font-size="17" font-weight="700" text-anchor="middle">2026</text>
+<line x1="70" y1="268" x2="286" y2="371" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+<line x1="286" y1="371" x2="718" y2="49" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+<line x1="718" y1="49" x2="934" y2="189" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+<line x1="934" y1="189" x2="1150" y2="331" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="268" r="6" fill="#ff4d4d" stroke="#0b0b0e" stroke-width="2"><title>Kendrick Lamar: 1,184 min</title></circle>
+<text x="70" y="255" fill="#ff4d4d" font-size="14" font-weight="700" text-anchor="middle">1,184</text>
+<circle cx="286" cy="371" r="6" fill="#ff4d4d" stroke="#0b0b0e" stroke-width="2"><title>Kendrick Lamar: 134 min</title></circle>
+<text x="286" y="358" fill="#ff4d4d" font-size="14" font-weight="700" text-anchor="middle">134</text>
+<circle cx="718" cy="49" r="6" fill="#ff4d4d" stroke="#0b0b0e" stroke-width="2"><title>Kendrick Lamar: 3,407 min</title></circle>
+<text x="718" y="36" fill="#ff4d4d" font-size="14" font-weight="700" text-anchor="middle">3,407</text>
+<circle cx="934" cy="189" r="6" fill="#ff4d4d" stroke="#0b0b0e" stroke-width="2"><title>Kendrick Lamar: 1,986 min</title></circle>
+<text x="934" y="176" fill="#ff4d4d" font-size="14" font-weight="700" text-anchor="middle">1,986</text>
+<circle cx="1150" cy="331" r="6" fill="#ff4d4d" stroke="#0b0b0e" stroke-width="2"><title>Kendrick Lamar: 539 min</title></circle>
+<text x="1150" y="318" fill="#ff4d4d" font-size="14" font-weight="700" text-anchor="middle">539</text>
+<line x1="70" y1="234" x2="502" y2="341" stroke="#f5a65b" stroke-width="3" stroke-linecap="round"/>
+<line x1="502" y1="341" x2="718" y2="339" stroke="#f5a65b" stroke-width="3" stroke-linecap="round"/>
+<line x1="718" y1="339" x2="934" y2="344" stroke="#f5a65b" stroke-width="3" stroke-linecap="round"/>
+<line x1="934" y1="344" x2="1150" y2="365" stroke="#f5a65b" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="234" r="6" fill="#f5a65b" stroke="#0b0b0e" stroke-width="2"><title>J. Cole: 1,528 min</title></circle>
+<text x="70" y="221" fill="#f5a65b" font-size="14" font-weight="700" text-anchor="middle">1,528</text>
+<circle cx="502" cy="341" r="6" fill="#f5a65b" stroke="#0b0b0e" stroke-width="2"><title>J. Cole: 441 min</title></circle>
+<text x="502" y="328" fill="#f5a65b" font-size="14" font-weight="700" text-anchor="middle">441</text>
+<circle cx="718" cy="339" r="6" fill="#f5a65b" stroke="#0b0b0e" stroke-width="2"><title>J. Cole: 454 min</title></circle>
+<text x="718" y="326" fill="#f5a65b" font-size="14" font-weight="700" text-anchor="middle">454</text>
+<circle cx="934" cy="344" r="6" fill="#f5a65b" stroke="#0b0b0e" stroke-width="2"><title>J. Cole: 405 min</title></circle>
+<text x="934" y="331" fill="#f5a65b" font-size="14" font-weight="700" text-anchor="middle">405</text>
+<circle cx="1150" cy="365" r="6" fill="#f5a65b" stroke="#0b0b0e" stroke-width="2"><title>J. Cole: 190 min</title></circle>
+<text x="1150" y="352" fill="#f5a65b" font-size="14" font-weight="700" text-anchor="middle">190</text>
+<circle cx="70" cy="169" r="6" fill="#a06bff" stroke="#0b0b0e" stroke-width="2"><title>Post Malone: 2,184 min</title></circle>
+<text x="70" y="156" fill="#a06bff" font-size="14" font-weight="700" text-anchor="middle">2,184</text>
+<line x1="286" y1="372" x2="502" y2="368" stroke="#e07b39" stroke-width="3" stroke-linecap="round"/>
+<line x1="502" y1="368" x2="718" y2="349" stroke="#e07b39" stroke-width="3" stroke-linecap="round"/>
+<circle cx="286" cy="372" r="6" fill="#e07b39" stroke="#0b0b0e" stroke-width="2"><title>Grupo Firme: 121 min</title></circle>
+<text x="286" y="359" fill="#e07b39" font-size="14" font-weight="700" text-anchor="middle">121</text>
+<circle cx="502" cy="368" r="6" fill="#e07b39" stroke="#0b0b0e" stroke-width="2"><title>Grupo Firme: 158 min</title></circle>
+<text x="502" y="355" fill="#e07b39" font-size="14" font-weight="700" text-anchor="middle">158</text>
+<circle cx="718" cy="349" r="6" fill="#e07b39" stroke="#0b0b0e" stroke-width="2"><title>Grupo Firme: 353 min</title></circle>
+<text x="718" y="336" fill="#e07b39" font-size="14" font-weight="700" text-anchor="middle">353</text>
+<line x1="286" y1="368" x2="502" y2="355" stroke="#2fd4c4" stroke-width="3" stroke-linecap="round"/>
+<line x1="502" y1="355" x2="718" y2="350" stroke="#2fd4c4" stroke-width="3" stroke-linecap="round"/>
+<line x1="718" y1="350" x2="1150" y2="370" stroke="#2fd4c4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="286" cy="368" r="6" fill="#2fd4c4" stroke="#0b0b0e" stroke-width="2"><title>FKJ: 160 min</title></circle>
+<text x="286" y="355" fill="#2fd4c4" font-size="14" font-weight="700" text-anchor="middle">160</text>
+<circle cx="502" cy="355" r="6" fill="#2fd4c4" stroke="#0b0b0e" stroke-width="2"><title>FKJ: 296 min</title></circle>
+<text x="502" y="342" fill="#2fd4c4" font-size="14" font-weight="700" text-anchor="middle">296</text>
+<circle cx="718" cy="350" r="6" fill="#2fd4c4" stroke="#0b0b0e" stroke-width="2"><title>FKJ: 342 min</title></circle>
+<text x="718" y="337" fill="#2fd4c4" font-size="14" font-weight="700" text-anchor="middle">342</text>
+<circle cx="1150" cy="370" r="6" fill="#2fd4c4" stroke="#0b0b0e" stroke-width="2"><title>FKJ: 142 min</title></circle>
+<text x="1150" y="357" fill="#2fd4c4" font-size="14" font-weight="700" text-anchor="middle">142</text>
+<line x1="286" y1="378" x2="502" y2="372" stroke="#ff3860" stroke-width="3" stroke-linecap="round"/>
+<line x1="502" y1="372" x2="718" y2="350" stroke="#ff3860" stroke-width="3" stroke-linecap="round"/>
+<line x1="718" y1="350" x2="934" y2="363" stroke="#ff3860" stroke-width="3" stroke-linecap="round"/>
+<line x1="934" y1="363" x2="1150" y2="368" stroke="#ff3860" stroke-width="3" stroke-linecap="round"/>
+<circle cx="286" cy="378" r="6" fill="#ff3860" stroke="#0b0b0e" stroke-width="2"><title>Christian Nodal: 57 min</title></circle>
+<text x="286" y="365" fill="#ff3860" font-size="14" font-weight="700" text-anchor="middle">57</text>
+<circle cx="502" cy="372" r="6" fill="#ff3860" stroke="#0b0b0e" stroke-width="2"><title>Christian Nodal: 120 min</title></circle>
+<text x="502" y="359" fill="#ff3860" font-size="14" font-weight="700" text-anchor="middle">120</text>
+<circle cx="718" cy="350" r="6" fill="#ff3860" stroke="#0b0b0e" stroke-width="2"><title>Christian Nodal: 349 min</title></circle>
+<text x="718" y="337" fill="#ff3860" font-size="14" font-weight="700" text-anchor="middle">349</text>
+<circle cx="934" cy="363" r="6" fill="#ff3860" stroke="#0b0b0e" stroke-width="2"><title>Christian Nodal: 209 min</title></circle>
+<text x="934" y="350" fill="#ff3860" font-size="14" font-weight="700" text-anchor="middle">209</text>
+<circle cx="1150" cy="368" r="6" fill="#ff3860" stroke="#0b0b0e" stroke-width="2"><title>Christian Nodal: 167 min</title></circle>
+<text x="1150" y="355" fill="#ff3860" font-size="14" font-weight="700" text-anchor="middle">167</text>
+</svg><p class="cap">My GNX spike with Kendrick, J. Cole's long slide, Post Malone's one huge year, Grupo Firme's slow climb, Sleep Token arriving in 2025.</p></div>
+
+</div><h2 class="sec">The eras</h2>
+<div class="era">
+ <div data-plat="spotify" style="--c:#7fb069"><b>2016–2017 — Before the Apple years</b><span>I was on Spotify only. Kid Cudi and Atmosphere ran my 2016, then 2017 flipped to a full rock year, Black Keys, Breaking Benjamin, Raconteurs. No banda yet.</span></div>
+ <div data-plat="apple" style="--c:#a06bff"><b>2018 — The hip-hop era</b><span>Post Malone on top, J. Cole and Kendrick behind him, Sinatra in the mix. My top 10 that year alone beat my whole 2026.</span></div>
+ <div data-plat="spotify" style="--c:#1db954"><b>2019–2021 — The Spotify years</b><span>No Apple data at all, I was on Spotify. FKJ ran all three years (15, 12, 13 songs in my top 100s), 2020 went full lo-fi, and my banda turn started in 2021, bridging into the Apple years.</span></div>
+ <div data-plat="apple" style="--c:#ffd23e"><b>2022–2023 — Quiet &amp; regional</b><span>My volume dropped hard. Música Mexicana took my #1 genre in 2022, the only year hip-hop didn't. Pistear and radio carried my listening.</span></div>
+ <div data-plat="apple" style="--c:#ff4d4d"><b>2024 — The GNX explosion</b><span>I put up 3,407 minutes of Kendrick in a single year. Linkin Park showed up out of nowhere.</span></div>
+ <div data-plat="apple" style="--c:#5fd4ff"><b>2025 — Metal climbs in</b><span>Kendrick still my #1, but Sleep Token jumped to #2 and Metal became my #2 genre.</span></div>
+ <div data-plat="apple" style="--c:#8dff9e"><b>2026 — Everything at once</b><span>I spread 7,500 minutes across 500 artists. Kendrick leads, nobody owns the year.</span></div>
+ <div data-plat="spotify" style="--c:#1db954"><b>2023–2026 — The overlap years</b><span>I was on both apps at once. Spotify went its own way (FKJ's 21-song 2023, Zoe Osama's 2024) while Apple carried my minutes. By 2026 my Spotify was down to 34 songs, Thee Sinseers on top.</span></div>
+</div>
+
+<div data-plat="apple"><h2 class="sec">Genre ribbons</h2>
+<p class="h2sub">My top 3 genres each year, biggest first. Block size is rank, not share, Replay doesn't publish genre minutes.</p>
+<div class="growser"><span class="gyear">2018</span><div class="gribbon"><div class="gblock" style="width:52%;background:#ff4d4d;color:#fff"><b>#1 Hip-Hop</b></div><div class="gblock" style="width:29%;background:#f5a65b;color:#fff"><b>#2 Rap</b></div><div class="gblock" style="width:19%;background:#a06bff;color:#fff"><b>#3 R&B/Soul</b></div></div></div><div class="growser"><span class="gyear">2022</span><div class="gribbon"><div class="gblock" style="width:52%;background:#ffd23e;color:#101014"><b>#1 Música Mexicana</b></div><div class="gblock" style="width:29%;background:#ff4d4d;color:#fff"><b>#2 Hip-Hop</b></div><div class="gblock" style="width:19%;background:#8dff9e;color:#101014"><b>#3 Alternative</b></div></div></div><div class="growser"><span class="gyear">2023</span><div class="gribbon"><div class="gblock" style="width:52%;background:#ff4d4d;color:#fff"><b>#1 Hip-Hop</b></div><div class="gblock" style="width:29%;background:#ffd23e;color:#101014"><b>#2 Música Mexicana</b></div><div class="gblock" style="width:19%;background:#2fd4c4;color:#fff"><b>#3 Instrumental</b></div></div></div><div class="growser"><span class="gyear">2024</span><div class="gribbon"><div class="gblock" style="width:52%;background:#ff4d4d;color:#fff"><b>#1 Hip-Hop</b></div><div class="gblock" style="width:29%;background:#ffd23e;color:#101014"><b>#2 Música Mexicana</b></div><div class="gblock" style="width:19%;background:#8dff9e;color:#101014"><b>#3 Alternative</b></div></div></div><div class="growser"><span class="gyear">2025</span><div class="gribbon"><div class="gblock" style="width:52%;background:#ff4d4d;color:#fff"><b>#1 Hip-Hop</b></div><div class="gblock" style="width:29%;background:#5fd4ff;color:#101014"><b>#2 Metal</b></div><div class="gblock" style="width:19%;background:#8dff9e;color:#101014"><b>#3 Alternative</b></div></div></div><div class="growser"><span class="gyear">2026</span><div class="gribbon"><div class="gblock" style="width:52%;background:#ff4d4d;color:#fff"><b>#1 Hip-Hop</b></div><div class="gblock" style="width:29%;background:#ffd23e;color:#101014"><b>#2 Música Mexicana</b></div><div class="gblock" style="width:19%;background:#8dff9e;color:#101014"><b>#3 Alternative</b></div></div></div>
+</div><div data-plat="apple"><h2 class="sec">Minutes by year</h2>
+<p class="h2sub">My full top 20 artists each year, stacked. Hover any slice for the artist and minutes.</p>
+<div class="panel"><svg viewBox="0 0 1180 560" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+<line x1="52" y1="470" x2="1180" y2="470" stroke="#232329"/>
+<text x="48" y="474" fill="#77777f" font-size="13" text-anchor="end">0</text>
+<line x1="52" y1="426" x2="1180" y2="426" stroke="#232329"/>
+<text x="48" y="430" fill="#77777f" font-size="13" text-anchor="end">1,000</text>
+<line x1="52" y1="382" x2="1180" y2="382" stroke="#232329"/>
+<text x="48" y="386" fill="#77777f" font-size="13" text-anchor="end">2,000</text>
+<line x1="52" y1="338" x2="1180" y2="338" stroke="#232329"/>
+<text x="48" y="342" fill="#77777f" font-size="13" text-anchor="end">3,000</text>
+<line x1="52" y1="293" x2="1180" y2="293" stroke="#232329"/>
+<text x="48" y="297" fill="#77777f" font-size="13" text-anchor="end">4,000</text>
+<line x1="52" y1="249" x2="1180" y2="249" stroke="#232329"/>
+<text x="48" y="253" fill="#77777f" font-size="13" text-anchor="end">5,000</text>
+<line x1="52" y1="205" x2="1180" y2="205" stroke="#232329"/>
+<text x="48" y="209" fill="#77777f" font-size="13" text-anchor="end">6,000</text>
+<line x1="52" y1="161" x2="1180" y2="161" stroke="#232329"/>
+<text x="48" y="165" fill="#77777f" font-size="13" text-anchor="end">7,000</text>
+<line x1="52" y1="117" x2="1180" y2="117" stroke="#232329"/>
+<text x="48" y="121" fill="#77777f" font-size="13" text-anchor="end">8,000</text>
+<line x1="52" y1="72" x2="1180" y2="72" stroke="#232329"/>
+<text x="48" y="76" fill="#77777f" font-size="13" text-anchor="end">9,000</text>
+<rect x="22" y="374" width="88" height="96" fill="#a06bff"><title>Post Malone — 2,184 min (2018)</title></rect>
+<rect x="22" y="306" width="88" height="67" fill="#f5a65b"><title>J. Cole — 1,528 min (2018)</title></rect>
+<rect x="22" y="254" width="88" height="52" fill="#ff4d4d"><title>Kendrick Lamar — 1,184 min (2018)</title></rect>
+<rect x="22" y="217" width="88" height="37" fill="#9aa7b8"><title>Frank Sinatra — 843 min (2018)</title></rect>
+<rect x="22" y="188" width="88" height="29" fill="#5b8cff"><title>6LACK — 653 min (2018)</title></rect>
+<rect x="22" y="175" width="88" height="13" fill="#d5dbe3"><title>Eminem — 294 min (2018)</title></rect>
+<rect x="22" y="163" width="88" height="12" fill="#d9c5a0"><title>Eagles — 271 min (2018)</title></rect>
+<rect x="22" y="151" width="88" height="11" fill="#6c757d"><title>The Black Keys — 260 min (2018)</title></rect>
+<rect x="22" y="140" width="88" height="11" fill="#e5989b"><title>Childish Gambino — 244 min (2018)</title></rect>
+<rect x="22" y="130" width="88" height="11" fill="#84a98c"><title>Logic — 239 min (2018)</title></rect>
+<rect x="22" y="120" width="88" height="10" fill="#f4a261"><title>El de La Guitarra — 234 min (2018)</title></rect>
+<rect x="22" y="110" width="88" height="9" fill="#2a9d8f"><title>Banda Pelillos — 212 min (2018)</title></rect>
+<rect x="22" y="101" width="88" height="9" fill="#e9c46a"><title>LP — 200 min (2018)</title></rect>
+<rect x="22" y="93" width="88" height="9" fill="#457b9d"><title>The Weeknd — 198 min (2018)</title></rect>
+<rect x="22" y="84" width="88" height="9" fill="#bc6c25"><title>Tom Waits — 197 min (2018)</title></rect>
+<rect x="22" y="76" width="88" height="8" fill="#606c38"><title>Cartel de Santa — 183 min (2018)</title></rect>
+<rect x="22" y="68" width="88" height="8" fill="#dda15e"><title>Lighter Shade of Brown — 179 min (2018)</title></rect>
+<rect x="22" y="62" width="88" height="6" fill="#577590"><title>Drake — 143 min (2018)</title></rect>
+<rect x="22" y="56" width="88" height="6" fill="#f94144"><title>Migos — 129 min (2018)</title></rect>
+<rect x="22" y="50" width="88" height="6" fill="#43aa8b"><title>Cage the Elephant — 129 min (2018)</title></rect>
+<text x="66" y="40" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">9,504</text>
+<text x="66" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2018</text>
+<rect x="153" y="166" width="88" height="304" fill="none" stroke="#33333a" stroke-dasharray="5 5" rx="8"/>
+<text x="197" y="261" fill="#5c5c64" font-size="14" text-anchor="middle">Spotify</text>
+<text x="197" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2019</text>
+<rect x="284" y="166" width="88" height="304" fill="none" stroke="#33333a" stroke-dasharray="5 5" rx="8"/>
+<text x="328" y="261" fill="#5c5c64" font-size="14" text-anchor="middle">Spotify</text>
+<text x="328" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2020</text>
+<rect x="415" y="166" width="88" height="304" fill="none" stroke="#33333a" stroke-dasharray="5 5" rx="8"/>
+<text x="459" y="261" fill="#5c5c64" font-size="14" text-anchor="middle">Spotify</text>
+<text x="459" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2021</text>
+<rect x="546" y="459" width="88" height="11" fill="#ffd23e"><title>Banda MS — 247 min (2022)</title></rect>
+<rect x="546" y="452" width="88" height="7" fill="#2fd4c4"><title>FKJ — 160 min (2022)</title></rect>
+<rect x="546" y="445" width="88" height="7" fill="#8a9a5b"><title>Midnight Syndicate — 158 min (2022)</title></rect>
+<rect x="546" y="439" width="88" height="6" fill="#ff4d4d"><title>Kendrick Lamar — 134 min (2022)</title></rect>
+<rect x="546" y="434" width="88" height="5" fill="#e07b39"><title>Grupo Firme — 121 min (2022)</title></rect>
+<rect x="546" y="431" width="88" height="3" fill="#b388ff"><title>Nina Simone — 70 min (2022)</title></rect>
+<rect x="546" y="428" width="88" height="3" fill="#fb8500"><title>Carín León — 64 min (2022)</title></rect>
+<rect x="546" y="425" width="88" height="3" fill="#74c69d"><title>El Fantasma — 60 min (2022)</title></rect>
+<rect x="546" y="423" width="88" height="3" fill="#ff3860"><title>Christian Nodal — 57 min (2022)</title></rect>
+<rect x="546" y="420" width="88" height="2" fill="#80ffdb"><title>Billie Eilish — 54 min (2022)</title></rect>
+<rect x="546" y="418" width="88" height="2" fill="#7fb069"><title>Fuerza Regida — 45 min (2022)</title></rect>
+<rect x="546" y="416" width="88" height="2" fill="#90be6d"><title>Lenin Ramírez — 45 min (2022)</title></rect>
+<rect x="546" y="414" width="88" height="2" fill="#f8961e"><title>Chuy Lizárraga — 42 min (2022)</title></rect>
+<rect x="546" y="413" width="88" height="2" fill="#7209b7"><title>Los Dos Carnales — 42 min (2022)</title></rect>
+<rect x="546" y="411" width="88" height="2" fill="#3a0ca3"><title>Banda El Recodo — 38 min (2022)</title></rect>
+<rect x="546" y="409" width="88" height="2" fill="#4361ee"><title>Luis R Conriquez — 35 min (2022)</title></rect>
+<rect x="546" y="408" width="88" height="2" fill="#4cc9f0"><title>((( O ))) — 34 min (2022)</title></rect>
+<rect x="546" y="406" width="88" height="2" fill="#ef476f"><title>Julión Álvarez — 33 min (2022)</title></rect>
+<rect x="546" y="405" width="88" height="2" fill="#06d6a0"><title>Gerardo Ortiz — 28 min (2022)</title></rect>
+<rect x="546" y="404" width="88" height="2" fill="#f5a65b"><title>J. Cole — 28 min (2022)</title></rect>
+<text x="590" y="394" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">1,495</text>
+<text x="590" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2022</text>
+<rect x="677" y="451" width="88" height="19" fill="#f5a65b"><title>J. Cole — 441 min (2023)</title></rect>
+<rect x="677" y="436" width="88" height="14" fill="#f0b35e"><title>Santa Fe Klan — 319 min (2023)</title></rect>
+<rect x="677" y="423" width="88" height="13" fill="#2fd4c4"><title>FKJ — 296 min (2023)</title></rect>
+<rect x="677" y="413" width="88" height="10" fill="#7fb069"><title>Fuerza Regida — 226 min (2023)</title></rect>
+<rect x="677" y="406" width="88" height="7" fill="#e07b39"><title>Grupo Firme — 158 min (2023)</title></rect>
+<rect x="677" y="401" width="88" height="6" fill="#c9184a"><title>Peso Pluma — 128 min (2023)</title></rect>
+<rect x="677" y="395" width="88" height="5" fill="#ffd23e"><title>Banda MS — 120 min (2023)</title></rect>
+<rect x="677" y="390" width="88" height="5" fill="#ff3860"><title>Christian Nodal — 120 min (2023)</title></rect>
+<rect x="677" y="385" width="88" height="5" fill="#588157"><title>Grupo Frontera — 113 min (2023)</title></rect>
+<rect x="677" y="380" width="88" height="5" fill="#95d5b2"><title>Nujabes — 106 min (2023)</title></rect>
+<rect x="677" y="376" width="88" height="5" fill="#fb8500"><title>Carín León — 106 min (2023)</title></rect>
+<rect x="677" y="372" width="88" height="4" fill="#118ab2"><title>Edén Muñoz — 85 min (2023)</title></rect>
+<rect x="677" y="369" width="88" height="4" fill="#073b4c"><title>Gerardo Coronel — 80 min (2023)</title></rect>
+<rect x="677" y="365" width="88" height="3" fill="#ffd166"><title>xander. — 74 min (2023)</title></rect>
+<rect x="677" y="362" width="88" height="3" fill="#8ecae6"><title>Soren Sostrom — 73 min (2023)</title></rect>
+<rect x="677" y="359" width="88" height="3" fill="#74c69d"><title>El Fantasma — 72 min (2023)</title></rect>
+<rect x="677" y="356" width="88" height="3" fill="#219ebc"><title>Eslabon Armado — 71 min (2023)</title></rect>
+<rect x="677" y="353" width="88" height="3" fill="#023047"><title>Natanael Cano — 66 min (2023)</title></rect>
+<rect x="677" y="350" width="88" height="3" fill="#8a9a5b"><title>Midnight Syndicate — 61 min (2023)</title></rect>
+<rect x="677" y="347" width="88" height="3" fill="#90be6d"><title>Lenin Ramírez — 60 min (2023)</title></rect>
+<text x="721" y="337" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">2,775</text>
+<text x="721" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2023</text>
+<rect x="808" y="320" width="88" height="150" fill="#ff4d4d"><title>Kendrick Lamar — 3,407 min (2024)</title></rect>
+<rect x="808" y="299" width="88" height="20" fill="#f5a65b"><title>J. Cole — 454 min (2024)</title></rect>
+<rect x="808" y="282" width="88" height="18" fill="#38c6e8"><title>ScHoolboy Q — 403 min (2024)</title></rect>
+<rect x="808" y="266" width="88" height="16" fill="#e04fd0"><title>LINKIN PARK — 364 min (2024)</title></rect>
+<rect x="808" y="250" width="88" height="16" fill="#e07b39"><title>Grupo Firme — 353 min (2024)</title></rect>
+<rect x="808" y="235" width="88" height="15" fill="#ff3860"><title>Christian Nodal — 349 min (2024)</title></rect>
+<rect x="808" y="219" width="88" height="15" fill="#2fd4c4"><title>FKJ — 342 min (2024)</title></rect>
+<rect x="808" y="205" width="88" height="14" fill="#ff9770"><title>SZA — 325 min (2024)</title></rect>
+<rect x="808" y="191" width="88" height="14" fill="#4ea8de"><title>Isaiah Rashad — 324 min (2024)</title></rect>
+<rect x="808" y="177" width="88" height="14" fill="#ced4da"><title>Catalyst Bars — 320 min (2024)</title></rect>
+<rect x="808" y="164" width="88" height="13" fill="#ffd23e"><title>Banda MS — 298 min (2024)</title></rect>
+<rect x="808" y="151" width="88" height="12" fill="#ffb703"><title>J. Stalin — 274 min (2024)</title></rect>
+<rect x="808" y="140" width="88" height="12" fill="#7fb069"><title>Fuerza Regida — 269 min (2024)</title></rect>
+<rect x="808" y="128" width="88" height="12" fill="#f0b35e"><title>Santa Fe Klan — 268 min (2024)</title></rect>
+<rect x="808" y="116" width="88" height="11" fill="#fb8500"><title>ODESZA — 259 min (2024)</title></rect>
+<rect x="808" y="105" width="88" height="11" fill="#ff5f9e"><title>Living Legends — 257 min (2024)</title></rect>
+<rect x="808" y="94" width="88" height="11" fill="#d5dbe3"><title>Eminem — 254 min (2024)</title></rect>
+<rect x="808" y="83" width="88" height="11" fill="#fb8500"><title>Carín León — 247 min (2024)</title></rect>
+<rect x="808" y="72" width="88" height="11" fill="#606c38"><title>Daniel Caesar — 245 min (2024)</title></rect>
+<rect x="808" y="62" width="88" height="10" fill="#bc4749"><title>Zoe Osama — 234 min (2024)</title></rect>
+<text x="852" y="52" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">9,246</text>
+<text x="852" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2024</text>
+<rect x="939" y="382" width="88" height="88" fill="#ff4d4d"><title>Kendrick Lamar — 1,986 min (2025)</title></rect>
+<rect x="939" y="352" width="88" height="30" fill="#5fd4ff"><title>Sleep Token — 681 min (2025)</title></rect>
+<rect x="939" y="334" width="88" height="18" fill="#f5a65b"><title>J. Cole — 405 min (2025)</title></rect>
+<rect x="939" y="321" width="88" height="13" fill="#ff5f9e"><title>Living Legends — 303 min (2025)</title></rect>
+<rect x="939" y="309" width="88" height="12" fill="#8dff9e"><title>Little Village — 276 min (2025)</title></rect>
+<rect x="939" y="298" width="88" height="10" fill="#90e0ef"><title>Daryl Hall & John Oates — 234 min (2025)</title></rect>
+<rect x="939" y="288" width="88" height="10" fill="#f3722c"><title>JID — 226 min (2025)</title></rect>
+<rect x="939" y="279" width="88" height="9" fill="#ff3860"><title>Christian Nodal — 209 min (2025)</title></rect>
+<rect x="939" y="272" width="88" height="8" fill="#9d4edd"><title>Trivium — 172 min (2025)</title></rect>
+<rect x="939" y="264" width="88" height="7" fill="#ffe14d"><title>Maluma — 164 min (2025)</title></rect>
+<rect x="939" y="257" width="88" height="7" fill="#4ea8de"><title>Isaiah Rashad — 156 min (2025)</title></rect>
+<rect x="939" y="251" width="88" height="7" fill="#ff9770"><title>SZA — 155 min (2025)</title></rect>
+<rect x="939" y="244" width="88" height="6" fill="#38c6e8"><title>ScHoolboy Q — 144 min (2025)</title></rect>
+<rect x="939" y="238" width="88" height="6" fill="#386641"><title>YUNGBLUD — 141 min (2025)</title></rect>
+<rect x="939" y="232" width="88" height="6" fill="#bc4749"><title>Zoe Osama — 141 min (2025)</title></rect>
+<rect x="939" y="226" width="88" height="6" fill="#6a994e"><title>Los Bunkers — 128 min (2025)</title></rect>
+<rect x="939" y="221" width="88" height="6" fill="#a7c957"><title>Ab-Soul — 127 min (2025)</title></rect>
+<rect x="939" y="215" width="88" height="6" fill="#606c38"><title>Daniel Caesar — 127 min (2025)</title></rect>
+<rect x="939" y="210" width="88" height="5" fill="#f2cc8f"><title>Jay Worthy — 119 min (2025)</title></rect>
+<rect x="939" y="205" width="88" height="5" fill="#81b29a"><title>Larry June — 116 min (2025)</title></rect>
+<text x="983" y="195" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">6,010</text>
+<text x="983" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2025</text>
+<rect x="1070" y="446" width="88" height="24" fill="#ff4d4d"><title>Kendrick Lamar — 539 min (2026)</title></rect>
+<rect x="1070" y="434" width="88" height="12" fill="#ff8a3d"><title>Tha Mexakinz — 267 min (2026)</title></rect>
+<rect x="1070" y="424" width="88" height="10" fill="#ffe14d"><title>Maluma — 232 min (2026)</title></rect>
+<rect x="1070" y="416" width="88" height="9" fill="#8dff9e"><title>Little Village — 194 min (2026)</title></rect>
+<rect x="1070" y="407" width="88" height="8" fill="#f5a65b"><title>J. Cole — 190 min (2026)</title></rect>
+<rect x="1070" y="400" width="88" height="7" fill="#ff3860"><title>Christian Nodal — 167 min (2026)</title></rect>
+<rect x="1070" y="393" width="88" height="7" fill="#ffd23e"><title>Banda MS — 148 min (2026)</title></rect>
+<rect x="1070" y="387" width="88" height="6" fill="#7fb069"><title>Fuerza Regida — 145 min (2026)</title></rect>
+<rect x="1070" y="381" width="88" height="6" fill="#2fd4c4"><title>FKJ — 142 min (2026)</title></rect>
+<rect x="1070" y="375" width="88" height="6" fill="#ff5f9e"><title>Living Legends — 137 min (2026)</title></rect>
+<rect x="1070" y="369" width="88" height="6" fill="#3d405b"><title>Thee Sinseers — 133 min (2026)</title></rect>
+<rect x="1070" y="363" width="88" height="5" fill="#e07a5f"><title>Masego — 121 min (2026)</title></rect>
+<rect x="1070" y="358" width="88" height="5" fill="#e07b39"><title>Grupo Firme — 120 min (2026)</title></rect>
+<rect x="1070" y="353" width="88" height="5" fill="#f4a261"><title>Sick Jacken — 119 min (2026)</title></rect>
+<rect x="1070" y="348" width="88" height="5" fill="#90e0ef"><title>Daryl Hall & John Oates — 118 min (2026)</title></rect>
+<rect x="1070" y="343" width="88" height="5" fill="#2a9d8f"><title>311 — 108 min (2026)</title></rect>
+<rect x="1070" y="338" width="88" height="5" fill="#5b8cff"><title>6LACK — 108 min (2026)</title></rect>
+<rect x="1070" y="333" width="88" height="5" fill="#e9c46a"><title>Joey Quinones — 103 min (2026)</title></rect>
+<rect x="1070" y="329" width="88" height="4" fill="#c9184a"><title>Peso Pluma — 101 min (2026)</title></rect>
+<rect x="1070" y="325" width="88" height="4" fill="#457b9d"><title>Neton Vega — 99 min (2026)</title></rect>
+<text x="1114" y="315" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">3,291</text>
+<text x="1114" y="500" fill="#fff" font-size="20" font-weight="700" text-anchor="middle">2026</text>
+</svg><p class="cap">Only 2026 publishes my full-year total (7,500 min). I show the other Apple years by their top 20 so nothing is invented. 2019–2021 were my Spotify years: ranked songs only, no minutes, so they get their own cards below instead of fake bars.</p></div>
+
+</div><div data-plat="spotify" class="panel" style="margin-bottom:18px"><p style="margin:4px 6px;font-size:15.5px;line-height:1.55"><b>The Spotify side:</b> ranked songs, no minutes. My Spotify Wrapped lists cover 2016–2026 (no 2015 list exists), and Spotify doesn't publish listening minutes, so strength here = songs in my top 100. 2019–2021 were my Spotify-only years; 2018 and 2022–2026 overlap with Apple, so those years carry two cards. When my Spotify data export lands (~30 days), these years get real minutes and join the charts for real.</p></div>
+<h2 class="sec">Year by year</h2>
+<div class="grid"><section class="card" data-plat="spotify"><h3>2016 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Needed Me — Rihanna"</p><ul><li><span class="dot" style="background:#ff9f1c"></span>Kid Cudi<b>×9</b></li><li><span class="dot" style="background:#6a994e"></span>Atmosphere<b>×7</b></li><li><span class="dot" style="background:#d5dbe3"></span>Eminem<b>×7</b></li><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>×4</b></li><li><span class="dot" style="background:#6c757d"></span>The Black Keys<b>×4</b></li><li><span class="dot" style="background:#43aa8b"></span>Gorillaz<b>×3</b></li><li><span class="dot" style="background:#ef476f"></span>Rihanna<b>×2</b></li></ul><p class="note">The earliest list Spotify has for me. Wrapped playlists start in 2016, there is no 2015.</p></section><section class="card" data-plat="spotify"><h3>2017 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "My Mistakes Were Made For You — The Last Shadow Puppets"</p><ul><li><span class="dot" style="background:#6c757d"></span>The Black Keys<b>×5</b></li><li><span class="dot" style="background:#7b2cbf"></span>Breaking Benjamin<b>×5</b></li><li><span class="dot" style="background:#dda15e"></span>The Raconteurs<b>×4</b></li><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>×4</b></li><li><span class="dot" style="background:#e07a5f"></span>The Kills<b>×4</b></li><li><span class="dot" style="background:#adb5bd"></span>Jack White<b>×3</b></li></ul><p class="note">My rock year. Guitars everywhere, banda nowhere yet.</p></section><section class="card" data-plat="apple"><h3>2018 · Apple</h3><ul><li><span class="dot" style="background:#a06bff"></span>Post Malone<b>2,184</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>1,528</b></li><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>1,184</b></li><li><span class="dot" style="background:#9aa7b8"></span>Frank Sinatra<b>843</b></li><li><span class="dot" style="background:#5b8cff"></span>6LACK<b>653</b></li><li><span class="dot" style="background:#d5dbe3"></span>Eminem<b>294</b></li><li><span class="dot" style="background:#d9c5a0"></span>Eagles<b>271</b></li><li><span class="dot" style="background:#6c757d"></span>The Black Keys<b>260</b></li><li><span class="dot" style="background:#e5989b"></span>Childish Gambino<b>244</b></li><li><span class="dot" style="background:#84a98c"></span>Logic<b>239</b></li><li><span class="dot" style="background:#f4a261"></span>El de La Guitarra<b>234</b></li><li><span class="dot" style="background:#2a9d8f"></span>Banda Pelillos<b>212</b></li><li><span class="dot" style="background:#e9c46a"></span>LP<b>200</b></li><li><span class="dot" style="background:#457b9d"></span>The Weeknd<b>198</b></li><li><span class="dot" style="background:#bc6c25"></span>Tom Waits<b>197</b></li><li><span class="dot" style="background:#606c38"></span>Cartel de Santa<b>183</b></li><li><span class="dot" style="background:#dda15e"></span>Lighter Shade of Brown<b>179</b></li><li><span class="dot" style="background:#577590"></span>Drake<b>143</b></li><li><span class="dot" style="background:#f94144"></span>Migos<b>129</b></li><li><span class="dot" style="background:#43aa8b"></span>Cage the Elephant<b>129</b></li></ul><p class="note">Even the deep list had banda: Banda Pelillos #12, Cartel de Santa #16. Drake only #18.</p></section><section class="card" data-plat="spotify"><h3>2018 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Ball For Me — Post Malone"</p><ul><li><span class="dot" style="background:#e9c46a"></span>LP<b>×7</b></li><li><span class="dot" style="background:#a06bff"></span>Post Malone<b>×6</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>×6</b></li><li><span class="dot" style="background:#4cc9f0"></span>Daft Punk<b>×4</b></li><li><span class="dot" style="background:#ff9f1c"></span>Kid Cudi<b>×4</b></li><li><span class="dot" style="background:#ffe14d"></span>Maluma<b>×3</b></li></ul><p class="note">Cross-checks my Apple 2018: Post Malone was my #1 on both platforms that year.</p></section><section class="card" data-plat="spotify"><h3>2019 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Jungle — Tash Sultana"</p><ul><li><span class="dot" style="background:#f4a261"></span>Tash Sultana<b>×15</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>×15</b></li><li><span class="dot" style="background:#ffe14d"></span>Maluma<b>×13</b></li><li><span class="dot" style="background:#90be6d"></span>Nipsey Hussle<b>×10</b></li><li><span class="dot" style="background:#e07a5f"></span>Santana<b>×5</b></li><li><span class="dot" style="background:#4cc9f0"></span>Tiësto<b>×4</b></li><li><span class="dot" style="background:#b388ff"></span>Cuco<b>×3</b></li></ul><p class="note">Spotify year: counts are songs in my top 100, no minutes exist. And here's my EDM, Tiësto, Zedd, Flux Pavilion all lived in this year.</p></section><section class="card" data-plat="spotify"><h3>2020 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "We Ain't Feeling Time — FKJ"</p><ul><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>×12</b></li><li><span class="dot" style="background:#95d5b2"></span>Kupla<b>×8</b></li><li><span class="dot" style="background:#8ecae6"></span>WYS<b>×6</b></li><li><span class="dot" style="background:#dda15e"></span>Flovry<b>×6</b></li><li><span class="dot" style="background:#f8961e"></span>C4C<b>×6</b></li><li><span class="dot" style="background:#43aa8b"></span>Chris Mazuera<b>×6</b></li><li><span class="dot" style="background:#577590"></span>drkmnd<b>×5</b></li><li><span class="dot" style="background:#ef476f"></span>Dontcry<b>×5</b></li></ul><p class="note">Spotify year: my lo-fi year. Counts are songs in my top 100, no minutes exist.</p></section><section class="card" data-plat="spotify"><h3>2021 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Botella Tras Botella — Gera MX & Christian Nodal"</p><ul><li><span class="dot" style="background:#ffe14d"></span>Maluma<b>×13</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>×13</b></li><li><span class="dot" style="background:#f4a261"></span>Tash Sultana<b>×6</b></li><li><span class="dot" style="background:#bc6c25"></span>Adriel Favela<b>×4</b></li><li><span class="dot" style="background:#606c38"></span>Los Dos Carnales<b>×3</b></li><li><span class="dot" style="background:#74c69d"></span>El Fantasma<b>×2</b></li><li><span class="dot" style="background:#7fb069"></span>Fuerza Regida<b>×2</b></li></ul><p class="note">Spotify year: my banda turn starts here, bridging straight into 2022. Counts are songs in my top 100.</p></section><section class="card" data-plat="apple"><h3>2022 · Apple</h3><ul><li><span class="dot" style="background:#ffd23e"></span>Banda MS<b>247</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>160</b></li><li><span class="dot" style="background:#8a9a5b"></span>Midnight Syndicate<b>158</b></li><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>134</b></li><li><span class="dot" style="background:#e07b39"></span>Grupo Firme<b>121</b></li><li><span class="dot" style="background:#b388ff"></span>Nina Simone<b>70</b></li><li><span class="dot" style="background:#fb8500"></span>Carín León<b>64</b></li><li><span class="dot" style="background:#74c69d"></span>El Fantasma<b>60</b></li><li><span class="dot" style="background:#ff3860"></span>Christian Nodal<b>57</b></li><li><span class="dot" style="background:#80ffdb"></span>Billie Eilish<b>54</b></li><li><span class="dot" style="background:#7fb069"></span>Fuerza Regida<b>45</b></li><li><span class="dot" style="background:#90be6d"></span>Lenin Ramírez<b>45</b></li><li><span class="dot" style="background:#f8961e"></span>Chuy Lizárraga<b>42</b></li><li><span class="dot" style="background:#7209b7"></span>Los Dos Carnales<b>42</b></li><li><span class="dot" style="background:#3a0ca3"></span>Banda El Recodo<b>38</b></li><li><span class="dot" style="background:#4361ee"></span>Luis R Conriquez<b>35</b></li><li><span class="dot" style="background:#4cc9f0"></span>((( O )))<b>34</b></li><li><span class="dot" style="background:#ef476f"></span>Julión Álvarez<b>33</b></li><li><span class="dot" style="background:#06d6a0"></span>Gerardo Ortiz<b>28</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>28</b></li></ul><p class="note">Ranks 11-20 are wall-to-wall banda. J. Cole is last, #20, at 28 minutes.</p></section><section class="card" data-plat="spotify"><h3>2022 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "De Trago En Trago — Grupo Firme"</p><ul><li><span class="dot" style="background:#b388ff"></span>Cuco<b>×12</b></li><li><span class="dot" style="background:#e07b39"></span>Grupo Firme<b>×5</b></li><li><span class="dot" style="background:#dda15e"></span>Pepe Aguilar<b>×5</b></li><li><span class="dot" style="background:#95d5b2"></span>Nujabes<b>×4</b></li><li><span class="dot" style="background:#7fb069"></span>Fuerza Regida<b>×3</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>×3</b></li><li><span class="dot" style="background:#74c69d"></span>El Fantasma<b>×2</b></li></ul><p class="note">Overlap year: I was on both apps in 2022, so it gets two cards. Counts are songs in my top 100.</p></section><section class="card" data-plat="apple"><h3>2023 · Apple</h3><ul><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>441</b></li><li><span class="dot" style="background:#f0b35e"></span>Santa Fe Klan<b>319</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>296</b></li><li><span class="dot" style="background:#7fb069"></span>Fuerza Regida<b>226</b></li><li><span class="dot" style="background:#e07b39"></span>Grupo Firme<b>158</b></li><li><span class="dot" style="background:#c9184a"></span>Peso Pluma<b>128</b></li><li><span class="dot" style="background:#ffd23e"></span>Banda MS<b>120</b></li><li><span class="dot" style="background:#ff3860"></span>Christian Nodal<b>120</b></li><li><span class="dot" style="background:#588157"></span>Grupo Frontera<b>113</b></li><li><span class="dot" style="background:#95d5b2"></span>Nujabes<b>106</b></li><li><span class="dot" style="background:#fb8500"></span>Carín León<b>106</b></li><li><span class="dot" style="background:#118ab2"></span>Edén Muñoz<b>85</b></li><li><span class="dot" style="background:#073b4c"></span>Gerardo Coronel<b>80</b></li><li><span class="dot" style="background:#ffd166"></span>xander.<b>74</b></li><li><span class="dot" style="background:#8ecae6"></span>Soren Sostrom<b>73</b></li><li><span class="dot" style="background:#74c69d"></span>El Fantasma<b>72</b></li><li><span class="dot" style="background:#219ebc"></span>Eslabon Armado<b>71</b></li><li><span class="dot" style="background:#023047"></span>Natanael Cano<b>66</b></li><li><span class="dot" style="background:#8a9a5b"></span>Midnight Syndicate<b>61</b></li><li><span class="dot" style="background:#90be6d"></span>Lenin Ramírez<b>60</b></li></ul><p class="note">Soren Sostrom at #15 is spelled as it showed in the screenshot.</p></section><section class="card" data-plat="spotify"><h3>2023 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Tadow — Masego & FKJ"</p><ul><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>×21</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>×9</b></li><li><span class="dot" style="background:#95d5b2"></span>Nujabes<b>×6</b></li><li><span class="dot" style="background:#e8e3d3"></span>The Beatles<b>×5</b></li><li><span class="dot" style="background:#ffe14d"></span>Maluma<b>×3</b></li></ul><p class="note">Overlap year. FKJ took 21 of my Spotify top 100 while Apple had him at 296 minutes. Both apps, same answer.</p></section><section class="card" data-plat="apple"><h3>2024 · Apple</h3><ul><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>3,407</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>454</b></li><li><span class="dot" style="background:#38c6e8"></span>ScHoolboy Q<b>403</b></li><li><span class="dot" style="background:#e04fd0"></span>LINKIN PARK<b>364</b></li><li><span class="dot" style="background:#e07b39"></span>Grupo Firme<b>353</b></li><li><span class="dot" style="background:#ff3860"></span>Christian Nodal<b>349</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>342</b></li><li><span class="dot" style="background:#ff9770"></span>SZA<b>325</b></li><li><span class="dot" style="background:#4ea8de"></span>Isaiah Rashad<b>324</b></li><li><span class="dot" style="background:#ced4da"></span>Catalyst Bars<b>320</b></li><li><span class="dot" style="background:#ffd23e"></span>Banda MS<b>298</b></li><li><span class="dot" style="background:#ffb703"></span>J. Stalin<b>274</b></li><li><span class="dot" style="background:#7fb069"></span>Fuerza Regida<b>269</b></li><li><span class="dot" style="background:#f0b35e"></span>Santa Fe Klan<b>268</b></li><li><span class="dot" style="background:#fb8500"></span>ODESZA<b>259</b></li><li><span class="dot" style="background:#ff5f9e"></span>Living Legends<b>257</b></li><li><span class="dot" style="background:#d5dbe3"></span>Eminem<b>254</b></li><li><span class="dot" style="background:#fb8500"></span>Carín León<b>247</b></li><li><span class="dot" style="background:#606c38"></span>Daniel Caesar<b>245</b></li><li><span class="dot" style="background:#bc4749"></span>Zoe Osama<b>234</b></li></ul><p class="note">Living Legends runs #16 here, on the way up.</p></section><section class="card" data-plat="spotify"><h3>2024 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Underrated — Zoe Osama"</p><ul><li><span class="dot" style="background:#e63946"></span>Zoe Osama<b>×14</b></li><li><span class="dot" style="background:#606c38"></span>Immortal Technique<b>×7</b></li><li><span class="dot" style="background:#577590"></span>MemoTheMafioso<b>×3</b></li><li><span class="dot" style="background:#ff70a6"></span>La Bouche<b>×2</b></li><li><span class="dot" style="background:#8d99ae"></span>NF<b>×2</b></li></ul><p class="note">Overlap year. My Spotify went West Coast underground while Apple was all GNX.</p></section><section class="card" data-plat="apple"><h3>2025 · Apple</h3><ul><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>1,986</b></li><li><span class="dot" style="background:#5fd4ff"></span>Sleep Token<b>681</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>405</b></li><li><span class="dot" style="background:#ff5f9e"></span>Living Legends<b>303</b></li><li><span class="dot" style="background:#8dff9e"></span>Little Village<b>276</b></li><li><span class="dot" style="background:#90e0ef"></span>Daryl Hall & John Oates<b>234</b></li><li><span class="dot" style="background:#f3722c"></span>JID<b>226</b></li><li><span class="dot" style="background:#ff3860"></span>Christian Nodal<b>209</b></li><li><span class="dot" style="background:#9d4edd"></span>Trivium<b>172</b></li><li><span class="dot" style="background:#ffe14d"></span>Maluma<b>164</b></li><li><span class="dot" style="background:#4ea8de"></span>Isaiah Rashad<b>156</b></li><li><span class="dot" style="background:#ff9770"></span>SZA<b>155</b></li><li><span class="dot" style="background:#38c6e8"></span>ScHoolboy Q<b>144</b></li><li><span class="dot" style="background:#386641"></span>YUNGBLUD<b>141</b></li><li><span class="dot" style="background:#bc4749"></span>Zoe Osama<b>141</b></li><li><span class="dot" style="background:#6a994e"></span>Los Bunkers<b>128</b></li><li><span class="dot" style="background:#a7c957"></span>Ab-Soul<b>127</b></li><li><span class="dot" style="background:#606c38"></span>Daniel Caesar<b>127</b></li><li><span class="dot" style="background:#f2cc8f"></span>Jay Worthy<b>119</b></li><li><span class="dot" style="background:#81b29a"></span>Larry June<b>116</b></li></ul><p class="note">I ran Kendrick Radio hard: 1,178 min of it.</p></section><section class="card" data-plat="spotify"><h3>2025 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Billie Jean — G Perico"</p><ul><li><span class="dot" style="background:#90be6d"></span>Jay Worthy<b>×6</b></li><li><span class="dot" style="background:#e63946"></span>Zoe Osama<b>×4</b></li><li><span class="dot" style="background:#5fd4ff"></span>Sleep Token<b>×4</b></li><li><span class="dot" style="background:#4ea8de"></span>Isaiah Rashad<b>×4</b></li><li><span class="dot" style="background:#06d6a0"></span>Kalan.FrFr<b>×4</b></li><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>×3</b></li></ul><p class="note">Overlap year, both apps again. Sleep Token shows up on this side too.</p></section><section class="card" data-plat="apple"><h3>2026 · Apple</h3><ul><li><span class="dot" style="background:#ff4d4d"></span>Kendrick Lamar<b>539</b></li><li><span class="dot" style="background:#ff8a3d"></span>Tha Mexakinz<b>267</b></li><li><span class="dot" style="background:#ffe14d"></span>Maluma<b>232</b></li><li><span class="dot" style="background:#8dff9e"></span>Little Village<b>194</b></li><li><span class="dot" style="background:#f5a65b"></span>J. Cole<b>190</b></li><li><span class="dot" style="background:#ff3860"></span>Christian Nodal<b>167</b></li><li><span class="dot" style="background:#ffd23e"></span>Banda MS<b>148</b></li><li><span class="dot" style="background:#7fb069"></span>Fuerza Regida<b>145</b></li><li><span class="dot" style="background:#2fd4c4"></span>FKJ<b>142</b></li><li><span class="dot" style="background:#ff5f9e"></span>Living Legends<b>137</b></li><li><span class="dot" style="background:#3d405b"></span>Thee Sinseers<b>133</b></li><li><span class="dot" style="background:#e07a5f"></span>Masego<b>121</b></li><li><span class="dot" style="background:#e07b39"></span>Grupo Firme<b>120</b></li><li><span class="dot" style="background:#f4a261"></span>Sick Jacken<b>119</b></li><li><span class="dot" style="background:#90e0ef"></span>Daryl Hall & John Oates<b>118</b></li><li><span class="dot" style="background:#2a9d8f"></span>311<b>108</b></li><li><span class="dot" style="background:#5b8cff"></span>6LACK<b>108</b></li><li><span class="dot" style="background:#e9c46a"></span>Joey Quinones<b>103</b></li><li><span class="dot" style="background:#c9184a"></span>Peso Pluma<b>101</b></li><li><span class="dot" style="background:#457b9d"></span>Neton Vega<b>99</b></li></ul><p class="note">Living Legends #10 at 137, confirmed on the list view.</p></section><section class="card" data-plat="spotify"><h3>2026 · Spotify</h3><p class="note" style="margin:0 0 8px">#1 song: "Rock Lobster — The B-52's"</p><ul><li><span class="dot" style="background:#2a9d8f"></span>Thee Sinseers<b>×12</b></li><li><span class="dot" style="background:#81b29a"></span>Joey Quiñones<b>×3</b></li></ul><p class="note">Only 34 tracks, I barely use Spotify now. Thee Sinseers match my Apple 2026 too, #11 there at 133 minutes.</p></section></div>
+</main></div>
+</div>
+
+<h2>So what does a playlist say about a person?</h2>
+
+<p>I went down a rabbit hole on this too, because of course I did. There is actual university research on it. The short version is that researchers mostly stopped sorting people by genre, because genre taste is all over the place. What holds up better is how you listen. One line of research out of Cambridge splits listeners into empathizers, who feel their way into music, and systemizers, who listen for structure and patterns. Most people land somewhere in the middle, and looking at my own graph, that's me. FKJ and Nujabes on one side, all warmth and groove. Kendrick and Immortal Technique on the other, wordplay and construction. I bounce between the two depending on the day.</p>
+
+<p>The other thing the research keeps finding is that music mostly reinforces who you already are. You don't pick songs at random, you pick the ones that sound like your life. Which tracks for me. The banda and the West Coast stuff got louder as the years went on, right along with my roots. The links between taste and personality are real, they're just small, and anybody who tells you a playlist can read your soul is selling something. Mine says I'm loyal to my artists and wide open on genre. I'll take that.</p>
+
+<p>Full numbers update when Apple and Spotify send the real files. Until then, this is the map.</p>
+
+<!-- Official links -->
+<div class="post-links">
+  <h2>Official links</h2>
+  <ul>
+    <li><a href="https://music.apple.com/replay" target="_blank" rel="noopener">Apple Music Replay</a></li>
+    <li><a href="https://www.spotify.com/wrapped" target="_blank" rel="noopener">Spotify Wrapped</a></li>
+      <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0131151" target="_blank" rel="noopener">The study behind the personality section: Musical Preferences are Linked to Cognitive Styles (PLOS ONE, 2015)</a></li>
+  </ul>
+</div>
+
+      <!-- LAYOUT RULE (standing): post order is always
+           1) text + images, 2) Official links box, 3) Comments.
+           Nothing may sit beside a floated photo -- .post-links has
+           clear:both so it always drops below. Keep this order. -->
+
+      <!-- ADD MORE LATER: paste new <p>...</p> paragraphs or
+           <img class="post-photo" src="../images/....jpg" alt="..." loading="lazy" decoding="async">
+           lines right above this comment. Newest additions go last,
+           so the page grows downward like a journal. -->
+    </article>
+    <script defer src="../js/listening-graph.js?v=2"></script>
+
+    <!-- ================= COMMENTS (Thoughts posts only) =================
+         Keep this section on Thoughts posts; delete it entirely for
+         Photos / Travel posts. Replace POST-SLUG with this post's
+         filename without .html (e.g. my-new-post).
+         Comments are stored in Cloudflare KV and guarded by Turnstile
+         (invisible bot check — no puzzles for humans). https://intellecttheory-comments.ajsrhs.workers.dev
+         and 0x4AAAAAAFP5C-FsBsxXjPOv are filled in at build time. -->
+    <section class="comments" data-comments data-post="my-listening-graph" data-api="https://intellecttheory-comments.ajsrhs.workers.dev/api/comments">
+      <h2>Comments</h2>
+      <div class="comment-list" data-comment-list>
+        <p class="comments-empty">Loading comments…</p>
+      </div>
+      <form class="comment-form" data-comment-form>
+        <label>Your name
+          <input type="text" name="name" required maxlength="50" autocomplete="name" placeholder="What should we call you?">
+        </label>
+        <label>Comment
+          <textarea name="text" required maxlength="2000" rows="4" placeholder="Say something nice…"></textarea>
+        </label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAFP5C-FsBsxXjPOv"></div>
+        <button type="submit">Post comment</button>
+        <p class="comment-note">Protected by Turnstile — usually invisible, no puzzles.</p>
+        <p class="comment-note">Comments are public, so please don't post anyone's personal info. Anything posted may be moderated or removed.</p>
+      </form>
+    </section>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </main>
+
+  <!-- ================= FOOTER (same on every page) ================= -->
+  <footer id="contact" class="site-footer">
+    <section class="newsletter">
+      <h2>The Monthly Drop</h2>
+      <p>One email a month. New posts, photos, and what I'm into. No spam, ever.</p>
+      <form class="newsletter-form" action="https://buttondown.email/api/emails/embed-subscribe/intellecttheory" method="post" target="_blank">
+        <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+    <button class="to-top" data-scroll-top aria-label="Back to top" title="Back to top"><img width="512" height="512" class="footer-logo" src="../images/logo.jpg" alt="The Intellect Theory logo" loading="lazy" decoding="async"></button>
+    <p>Video games, events, and shooting the shit. Smile, think positive, and own the world.</p>
+    <p class="contact-line">Get in touch: <a href="mailto:websites@intellecttheory.com">websites@intellecttheory.com</a></p>
+    <div class="social-row">
+      <a class="social-btn" href="https://www.youtube.com/@IntellectTheory" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.92 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+      </a>
+      <a class="social-btn" href="https://www.twitch.tv/IntellectTheory" target="_blank" rel="noopener" aria-label="Twitch">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+      </a>
+      <span class="social-divider" aria-hidden="true"></span>
+      <a class="social-btn" href="https://www.instagram.com/intellecttheory" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a class="social-btn" href="https://www.facebook.com/ajsrhs" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a class="social-btn" href="https://discord.com/users/554031715413393435" target="_blank" rel="noopener" aria-label="Discord">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.372.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </a>
+      <a class="social-btn" href="https://steamcommunity.com/profiles/76561198838796177/" target="_blank" rel="noopener" aria-label="Steam">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+      </a>
+      <a class="social-btn" href="https://linktr.ee/intellecttheory" target="_blank" rel="noopener" aria-label="Linktree">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </a>
+    </div>
+    <div class="a11y-toolbar" role="toolbar" aria-label="Accessibility options">
+      <button class="a11y-btn" id="a11y-text" aria-label="Increase text size">A+</button>
+      <button class="a11y-btn" id="a11y-contrast" aria-pressed="false" aria-label="Toggle high contrast">Contrast</button>
+    </div>
+    <select class="lang-toggle lang-toggle-footer" id="lang-toggle" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="zh-CN">中文</option>
+      <option value="hi">हिन्दी</option>
+      <option value="fr">Français</option>
+    </select>
+    <p class="legal-links"><a href="../privacy.html">Privacy &amp; Cookies</a> &middot; <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
+    <p class="copyright">&copy; 2026 IntellectTheory</p>
+  </footer>
+
+  <script defer src="../js/main.js?v=58"></script>
+  <div id="a11y-announcer" class="sr-only" aria-live="polite" role="status"></div>
+
+  <!-- Mobile bottom tab bar (phones only; styled in styles.css) -->
+  <nav class="mobile-tabbar" aria-label="Mobile navigation">
+    <a class="tab-item" data-tab="posts" href="/#posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Posts</span></a>
+    <a class="tab-item" data-tab="wall" href="/the-wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18M9 9v6M15 9v6"/></svg><span>The Wall</span></a>
+    <a class="tab-item" data-tab="archive" href="/archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 14h4"/></svg><span>Archive</span></a>
+    <a class="tab-item" data-tab="contact" href="/#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
+    <button class="tab-item" data-tab="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button>
+  </nav>
+</body>
+</html>

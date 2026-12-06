@@ -1,85 +1,69 @@
-RICO RAMOS — personal blog (ricoramos.com)
-=============================================
+INTELLECT THEORY — the site (intellecttheory.com)
+=====================================================
+
+This repo is the source for intellecttheory.com. The Cloudflare Pages
+project is named "ricoramos" (an old name that stuck) and the same
+build also serves ricoramos.com. intellecttheory.com is the canonical
+domain — every canonical URL, og:url and sitemap entry points there,
+always extensionless (no .html).
 
 WHAT'S INSIDE
   index.html          The homepage. Post cards live here.
-  posts/              One page per post. _template.html is the blank
-                      to copy when you make a new post.
-  css/styles.css      All styling. Change the colors/fonts at the top
-                      under "VIBE CONTROL" to restyle everything.
-  js/main.js          Carousel code (runs only when you add one) plus
-                      room for future features.
-  images/             Put your photos here.
+  content/posts/      Newer posts as Markdown; the build renders them.
+  posts/              Older posts as finished HTML pages.
+                      _template.html is the blank for a new HTML post.
+  css/styles.css      All styling. Colors/fonts at the top under
+                      "VIBE CONTROL".
+  js/                 Site scripts (main.js, logo-zoom.js, the
+                      listening graph, search).
+  images/             Photos and graphics.
+  _headers            Security headers (CSP, HSTS, X-Frame-Options,
+                      Permissions-Policy, nosniff, Referrer-Policy),
+                      cache rules, and the /card noindex tag.
+  _redirects          URL redirects (e.g. /about -> /).
+  build/build.js      The build. `npm run build` assembles dist/.
+  dist/               Build output. NOT committed; Cloudflare builds
+                      it fresh from this source on every push.
 
-HOW TO ADD A POST (it gets its own page)
-  Every post has two parts: a card on the homepage and its own
-  page under posts/. To add one:
-  1. Copy posts/_template.html to posts/my-new-post.html
-     (lowercase, dashes instead of spaces). Follow the
-     instructions inside: title, tag, date, photos, words.
-     To ADD to an existing post later, just open its page and
-     paste new paragraphs/photos above the ADD MORE comment.
-  2. In index.html, find the marker:  NEW POSTS GO HERE
-     Copy one full "card" block (from CARD START to CARD END;
-     use the "text-only" block for a words-only post) and paste
-     it right after the marker. Newest post goes on top — it
-     automatically becomes the big featured header.
-  3. In that card, change the image, date badge, title, paragraph,
-     and the "Read more" link to point at posts/my-new-post.html.
-     Also set data-date="Month D, YYYY" on the <article> tag (the
-     header reads the date from there).
-  4. Drop your photo files into images/ first, then save. Done.
+HOW TO PUBLISH (the only supported route)
+  1. Edit the source files here.
+  2. Run `npm run build` locally if you want to preview dist/.
+  3. Commit and push to GitHub (Intell3ct/intellecttheory-site, main).
+  4. Cloudflare Pages builds and deploys automatically.
+  5. After the deploy lands, run the header guard:
+       node build/check-headers.mjs
+     It fails loudly if the live site is missing any security header.
 
-  TIP: after you edit css/styles.css or js/main.js, bump the
-  ?v= number in those links (index.html and posts/*.html) up by
-  one (?v=2 to ?v=3, ?v=3 to ?v=4...). It defeats stale caching
-  so visitors see the new styles and features right away.
+  NEVER deploy this site by direct upload (wrangler, dashboard upload,
+  or a zip of dist/). Direct uploads in Dec 2026 silently left
+  _headers and _redirects out of the artifact: the site looked fine
+  and every smoke check passed while the CSP, HSTS and frame
+  protection were gone for days (securityheaders.com grade D).
+  GitHub-push deploys are the route that carries those files.
 
-  The category pills (All / Photos / Thoughts / Travel) filter
-  the homepage grid. A card's tag text decides its category, so
-  new cards are picked up automatically — no code changes needed.
+HOW TO ADD A POST
+  New posts are Markdown in content/posts/ (front matter: title,
+  date, tag, description). The build renders the page, splices its
+  card into the homepage, and adds it to the sitemap, archive and
+  search index automatically.
+  Older posts are standalone HTML in posts/; to add one of those,
+  copy posts/_template.html, and add its card to index.html by hand
+  (copy a full CARD START..CARD END block, newest on top) plus a
+  sitemap.xml entry.
+  TIP: after editing css/styles.css or any js file, bump the ?v=
+  number where that file is linked (?v=122 to ?v=123...). It defeats
+  stale caching so visitors see the new version right away.
 
-  SEO (always applied): every page has a unique <title>, a 1-2
-  sentence meta description, a canonical URL pointing at
-  https://intellecttheory.com (the preferred domain — both domains
-  serve the same content), and Open Graph + Twitter Card tags so
-  links shared on Facebook/Instagram/X show a title, description
-  and photo. robots.txt and sitemap.xml live in the site root —
-  add new post pages to sitemap.xml when you publish them.
+SEO (always applied): unique <title> and meta description per page,
+canonical + Open Graph + Twitter Card tags pointing at
+https://intellecttheory.com, extensionless URLs everywhere.
+robots.txt and sitemap.xml live in the site root.
 
-  COMMENTS (Thoughts posts only): comments run on a Cloudflare
-  Worker ("intellecttheory-comments") + KV namespace ("blog-comments")
-  with Turnstile bot protection (free, invisible). The comment
-  section lives in posts/_template.html — keep it on Thoughts
-  posts, delete it for Photos/Travel. Set data-post="slug" to the
-  post's filename. Readers need no account; new comments appear
-  immediately. Moderate at /admin.html with the admin token
-  (stored in the Worker's ADMIN_TOKEN secret).
+COMMENTS (Thoughts posts only): comments run on a Cloudflare Worker
+("intellecttheory-comments") + KV namespace ("blog-comments") with
+Turnstile bot protection. Readers need no account. Moderate at
+/admin.html with the admin token (stored in the Worker's
+ADMIN_TOKEN secret).
 
-HOW TO TURN ON THE PHOTO CAROUSEL
-  1. In index.html, find the CAROUSEL instructions near the bottom.
-  2. Delete the marker line that hides the gallery section
-     (the instructions tell you exactly which lines).
-  3. Put your photos in images/ and update the src="images/..."
-     lines inside the gallery section.
-  The slideshow (arrows, dots, phone swipe) works immediately —
-  the JavaScript is already in place.
-
-HOW TO ADD MORE STUFF LATER
-  - New page section? Copy the About section pattern, give it an id,
-    and add a link in the <nav>.
-  - New interactive feature? Add a guarded block at the bottom of
-    js/main.js (there's a commented example pattern).
-  - Restyle? Edit only the :root variables at the top of styles.css.
-
-HOW TO PUT IT ON RICORAMOS.COM
-  1. Log in to your web hosting control panel (cPanel, etc.).
-     (If ricoramos.com has no hosting attached yet, you'll need a
-     hosting plan first — ask and I can walk you through it.)
-  2. Open File Manager and go to the public_html folder
-     (that's the folder ricoramos.com points to).
-  3. Upload everything inside this folder — index.html, the css/
-     folder, the js/ folder, and the images/ folder — keeping the
-     same folder structure.
-  4. Visit ricoramos.com. Your site is live.
-  No build step, no database, no monthly fee — plain files.
+Updated Dec 6, 2026. This file previously described the old
+ricoramos.com personal blog and a cPanel upload flow; both are gone.
