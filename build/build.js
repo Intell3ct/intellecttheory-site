@@ -419,6 +419,29 @@ function removeCard(indexHtml, slug) {
   return indexHtml.slice(0, gridStart) + grid + indexHtml.slice(gridEnd);
 }
 
+// Sort the homepage grid's cards newest-first by post date. Splices and
+// insertions otherwise leave the grid in insertion order (new posts land
+// on top in filename order, legacy cards never move), so the grid drifts
+// out of chronological order — the Dec 8, 2026 grid-order bug. Blocks are
+// swapped in place, preserving surrounding markup and comments. Cards
+// whose slug has no post metadata keep their relative order at the end.
+function sortGridCards(indexHtml, bySlug) {
+  const gridStart = indexHtml.indexOf('<section id="posts" class="post-grid">');
+  const gridEnd = indexHtml.indexOf('</section>', gridStart);
+  let grid = indexHtml.slice(gridStart, gridEnd);
+  const blocks = grid.match(/<!-- CARD START[\s\S]*?<!-- CARD END -->/g) || [];
+  if (blocks.length < 2) return indexHtml;
+  const dated = blocks.map((b) => {
+    const m = b.match(/href="posts\/([\w-]+)\.html"/);
+    const p = m && bySlug[m[1]];
+    return { b, date: p ? p.date : '' };
+  });
+  dated.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  let i = 0;
+  grid = grid.replace(/<!-- CARD START[\s\S]*?<!-- CARD END -->/g, () => dated[i++].b);
+  return indexHtml.slice(0, gridStart) + grid + indexHtml.slice(gridEnd);
+}
+
 // The static no-JS hero fallback is hand-written for one post. If that
 // post is hidden, rebuild the slide from the newest visible hero-eligible
 // post so the fallback never points at a draft. No-op otherwise.
@@ -616,6 +639,7 @@ async function main() {
     if (p.draft) indexHtml = removeCard(indexHtml, p.slug);
     else if (p.card !== false) indexHtml = spliceCard(indexHtml, p);
   }
+  indexHtml = sortGridCards(indexHtml, bySlug);
   const visiblePosts = allPosts.filter((p) => !draftSlugs.has(p.slug));
   indexHtml = fixHeroFallback(indexHtml, visiblePosts);
   write('index.html', indexHtml);
