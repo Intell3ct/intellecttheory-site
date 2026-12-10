@@ -8,6 +8,7 @@ tag: "Thoughts"
 description: "I haven't been around much. Not out with people, not online like I used to be. Here's what's been going on."
 cover_image: "where-ive-been-xray.jpg"
 comments: true
+draft: true
 tea_badge: true
 no_hero: false
 card_excerpt: "I haven&rsquo;t been around much. Not out with people, not online like I used to be. Here&rsquo;s what&rsquo;s been going on."
