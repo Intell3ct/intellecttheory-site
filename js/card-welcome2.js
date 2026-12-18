@@ -83,6 +83,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function setDrawer(open) {
     body.classList.toggle('drawer-open', open);
+    if (!open) body.classList.remove('details-open');
+    if (drawer) {
+      // The tray always lands on the contact panel, never mid-swipe.
+      if (open) drawer.scrollLeft = 0;
+      else setTimeout(function () { drawer.scrollLeft = 0; }, 850);
+    }
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggleLabel.textContent = open ? 'Close' : 'Menu';
     toggleIcon.textContent = open ? '×' : '≡';
@@ -110,7 +116,28 @@ document.addEventListener('DOMContentLoaded', function () {
   if (scrim) {
     scrim.addEventListener('click', function () { setDrawer(false); });
   }
+
+  /* ---------------- Details view (phones: its own full-screen view) ---------------- */
+  var detailsBtn = document.getElementById('detailsBtn');
+  var detailsClose = document.getElementById('detailsClose');
+  function setDetails(open) {
+    body.classList.toggle('details-open', open);
+    if (open && detailsClose) detailsClose.focus();
+    if (!open && detailsBtn) detailsBtn.focus();
+  }
+  if (detailsBtn) {
+    detailsBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      setDetails(true);
+    });
+  }
+  if (detailsClose) {
+    detailsClose.addEventListener('click', function () { setDetails(false); });
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && body.classList.contains('drawer-open')) setDrawer(false);
+    if (e.key !== 'Escape') return;
+    if (body.classList.contains('details-open')) setDetails(false);
+    else if (body.classList.contains('drawer-open')) setDrawer(false);
   });
 });
