@@ -87,6 +87,11 @@ document.addEventListener('DOMContentLoaded', function () {
     toggleLabel.textContent = open ? 'Close' : 'Menu';
     toggleIcon.textContent = open ? '×' : '≡';
     if (drawer) drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (!open && body.classList.contains('entered')) {
+      // Closing the tray returns to the Welcome gate, never a blank page.
+      body.classList.remove('entered');
+      if (enterBtn) enterBtn.focus();
+    }
   }
   if (drawer) drawer.setAttribute('aria-hidden', 'true');
 
