@@ -7,41 +7,19 @@
 <title>IntellectTheory — Websites for Local Businesses</title>
 <meta name="description" content="Contact card for IntellectTheory, websites for local small businesses. Free preview before you pay anything.">
 <link rel="canonical" href="https://intellecttheory.com/card">
+<script src="js/card.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Helvetica Neue", Arial, sans-serif;
     background: linear-gradient(168deg, #f2faf6 0%, #ddefe4 52%, #c9e9de 100%);
     color: #1d1a16;
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    padding: 1.25rem;
+    min-height: 100vh;
   }
-  .bg-art {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    z-index: 0; pointer-events: none;
-  }
-  main.card { position: relative; z-index: 1; }
-  .card {
-    background: #fff; border: 1px solid #e9e2d8; border-radius: 18px;
-    max-width: 420px; width: 100%; padding: 1.75rem 1.5rem 1.4rem;
-    text-align: center; box-shadow: 0 18px 42px rgba(29,26,22,0.13);
-  }
-  .badge {
-    display: inline-block; background: #aed6c9; color: #1d1a16;
-    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em;
-    text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 999px;
-    line-height: 1.5;
-  }
-  h1 { margin: 0.9rem 0 0.3rem; }
-  .logo {
-    display: block; width: 200px; max-width: 72%; height: auto;
-    margin: 0 auto;
-  }
-  .tag { font-size: 1rem; line-height: 1.45; color: #3d382f; }
-  .offer {
-    background: #eef7f3; border-radius: 12px; padding: 0.7rem 0.9rem;
-    font-size: 0.92rem; line-height: 1.45; margin: 1rem 0 1.1rem;
-  }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  #waves { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* ---------- Buttons (same as the previous card) ---------- */
   .btn {
     display: block; text-decoration: none; color: #1d1a16;
     border: 1.5px solid #e9e2d8; border-radius: 14px;
@@ -59,28 +37,160 @@
     background: linear-gradient(to bottom, #f3c25f, #e8a838 55%, #d99f30);
     border-color: #d99f30; font-weight: 600;
   }
-  .foot { font-size: 0.85rem; color: #8a8178; line-height: 1.5; margin-top: 1rem; }
+  .badge {
+    display: block; background: #aed6c9; color: #1d1a16;
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.13em;
+    text-transform: uppercase; padding: 0.5rem 0.8rem; border-radius: 999px;
+    line-height: 1.5; text-align: center;
+  }
+
+  /* ---------- No-JS / fallback: everything on one readable page ---------- */
+  .gate, .toggle, .scrim { display: none; }
+  .drawer {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 1rem; padding: 1.25rem;
+  }
+  .panel {
+    background: #fff; border: 1px solid #e9e2d8; border-radius: 18px;
+    width: 100%; max-width: 420px; padding: 1.6rem 1.4rem 1.4rem;
+    box-shadow: 0 18px 42px rgba(29,26,22,0.13);
+  }
+  .id-logo { display: block; width: 150px; height: auto; margin: 0 auto 1rem; }
+  .id-line { margin-top: 0.85rem; }
+  .id-line .lbl {
+    display: block; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #8a8178;
+  }
+  .id-line strong { font-size: 1.12rem; overflow-wrap: anywhere; }
+  .hr { border-top: 1px solid #e9e2d8; margin: 1.1rem 0 0.9rem; }
+  .menu-lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8178; margin-bottom: 0.35rem; }
+  .info-box {
+    background: #eef7f3; border-radius: 12px; padding: 0.85rem 0.95rem;
+    font-size: 0.92rem; line-height: 1.5; margin-top: 1rem;
+  }
+  .p2-kicker { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8178; }
+  .panel-2 h2 { font-size: 1.45rem; font-weight: 400; line-height: 1.3; margin: 0.6rem 0 0.7rem; }
+  .panel-2 p { font-size: 0.95rem; line-height: 1.55; color: #3d382f; }
+  .p2-box {
+    background: #eef7f3; border-radius: 12px; padding: 0.85rem 0.95rem;
+    font-size: 0.92rem; line-height: 1.5; margin-top: 1rem;
+  }
+  .p2-box ul { margin: 0.4rem 0 0 1.1rem; }
+
+  /* ---------- JS experience: welcome gate + sliding drawer ---------- */
+  .js body { overflow: hidden; height: 100dvh; }
+  .js .gate {
+    display: flex; position: fixed; inset: 0; z-index: 30;
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+    transition: opacity 0.55s ease, visibility 0.55s;
+  }
+  .js .gate-logo { width: 178px; height: auto; margin-bottom: 30px; }
+  .js .gate h1 { font-size: 3.4rem; font-weight: 400; letter-spacing: 0.01em; color: #173f31; line-height: 1.05; }
+  .js .gate .bien { font-size: 1.3rem; color: #5c5546; margin-top: 10px; font-style: italic; }
+  .js .gate .rule { width: 64px; height: 4px; border-radius: 4px; background: #aed6c9; margin: 30px 0 34px; }
+  .js .enter-btn {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    font: inherit; font-size: 1.12rem; font-weight: 700; color: #173f31;
+    background: linear-gradient(to bottom, #c9e9de, #aed6c9 55%, #9ecbbb);
+    border: 1.5px solid #9ecbbb; border-radius: 999px; padding: 16px 34px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 10px 24px rgba(34,96,76,0.28);
+  }
+  .js .enter-btn:active { transform: translateY(1px); }
+  .js body.entered .gate { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .js .toggle {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    position: fixed; top: 14px; right: 14px; z-index: 50;
+    font: inherit; font-size: 0.95rem; font-weight: 700; color: #1d1a16;
+    background: #fff; border: 1.5px solid #e9e2d8; border-radius: 999px;
+    padding: 9px 18px; box-shadow: 0 6px 18px rgba(29,26,22,0.16);
+    opacity: 0; visibility: hidden; transition: opacity 0.4s ease 0.25s, visibility 0.4s ease 0.25s;
+  }
+  .js .toggle .x { color: #22604c; font-size: 1.05rem; line-height: 1; }
+  .js body.entered .toggle { opacity: 1; visibility: visible; }
+
+  .js .scrim {
+    display: block; position: fixed; inset: 0; z-index: 35;
+    background: rgba(23,40,33,0.35);
+    opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0.5s;
+  }
+  .js body.drawer-open .scrim { opacity: 1; visibility: visible; }
+
+  .js .drawer {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 40;
+    flex-direction: row; align-items: stretch; gap: 0; padding: 0;
+    overflow-x: auto; overflow-y: hidden;
+    pointer-events: none; max-width: 100vw;
+    scrollbar-width: none;
+    visibility: hidden; transition: visibility 0s linear 0.85s;
+  }
+  .js body.drawer-open .drawer { visibility: visible; transition-delay: 0s; }
+  .js .drawer::-webkit-scrollbar { display: none; }
+  .js .panel {
+    flex: none; height: 100%; max-height: 100%; overflow-y: auto;
+    border: none; border-radius: 0 22px 22px 0; box-shadow: none;
+    transform: translateX(-112%);
+    transition: transform 0.72s cubic-bezier(0.32, 0.72, 0.24, 1);
+    pointer-events: none;
+  }
+  .js body.drawer-open .panel { pointer-events: auto; }
+  .js .panel-1 { width: min(84vw, 330px); max-width: none; z-index: 2; box-shadow: 24px 0 48px rgba(23,40,33,0.25); }
+  .js .panel-2 { width: min(78vw, 300px); max-width: none; z-index: 1; background: #f4faf7; transition-delay: 0.1s; margin-left: -14px; padding-left: 2rem; }
+  .js body.drawer-open .panel { transform: translateX(0); }
+  .js body:not(.drawer-open) .panel-2 { transition-delay: 0s; }
+  .js body:not(.drawer-open) .panel-1 { transition-delay: 0.08s; }
+  .js .panel-1 { display: flex; flex-direction: column; }
+  .js .panel-1 .info-box { margin-top: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .panel, .js .gate, .js .scrim, .js .toggle { transition: none; }
+  }
 </style>
 </head>
 <body>
-  <svg class="bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#22604c" stroke-linecap="round">
-      <path d="M-20,300 C200,225 400,360 660,295 C920,230 1150,330 1460,255" stroke-width="2" opacity="0.16"/>
-      <path d="M-20,430 C230,350 470,500 740,420 C1010,345 1220,455 1460,385" stroke-width="2" opacity="0.22"/>
-      <path d="M-20,565 C250,480 510,625 800,540 C1090,460 1250,570 1460,495" stroke-width="2.25" opacity="0.30"/>
-      <path d="M-20,700 C260,615 540,745 850,665 C1130,595 1280,690 1460,630 L1460,920 L-20,920 Z" fill="rgba(127,191,174,0.28)" stroke-width="2" opacity="0.55"/>
-    </g>
-  </svg>
-  <main class="card">
-    <span class="badge">Websites for Local Businesses<br>Sitios Web para Negocios Locales</span>
-    <h1><img class="logo" src="images/brand-script-teal.png" alt="IntellectTheory"></h1>
-    <p class="tag">I build websites for small businesses.<br>Construyo sitios web para negocios pequeños.</p>
-    <p class="offer">Free preview of your website before you pay anything.<br>Vista previa gratis de su sitio antes de pagar.</p>
-    <a class="btn call" href="tel:+14159422233">📞 Call · Llamar<br><strong>(415) 942-2233</strong></a>
-    <a class="btn" href="sms:+14159422233">💬 Text · Mensaje de texto</a>
-    <a class="btn" href="mailto:websites@intellecttheory.com">✉️ Email · Correo<br><strong>websites@intellecttheory.com</strong></a>
-    <a class="btn save" href="card.vcf" download>➕ Save Contact · Guardar Contacto</a>
-    <p class="foot">Website builds $800–$1,300 · Care plans from $39/mo<br>Creación del sitio $800–$1,300 · Planes desde $39/mes</p>
-  </main>
+  <canvas id="waves" aria-hidden="true"></canvas>
+
+  <div class="gate">
+    <img class="gate-logo" src="images/brand-script-teal.png" alt="IntellectTheory">
+    <h1 class="serif">Welcome</h1>
+    <p class="bien serif">Bienvenido</p>
+    <div class="rule"></div>
+    <button class="enter-btn" id="enterBtn" type="button">Enter · Entrar <span aria-hidden="true">→</span></button>
+  </div>
+
+  <button class="toggle" id="toggleBtn" type="button" aria-expanded="false" aria-controls="drawer"><span id="toggleLabel">Menu</span> <span class="x" id="toggleIcon" aria-hidden="true">≡</span></button>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="drawer" id="drawer">
+    <main class="panel panel-1">
+      <img class="id-logo" src="images/brand-script-teal.png" alt="IntellectTheory">
+      <span class="badge">Websites for Local Businesses<br>Sitios Web para Negocios Locales</span>
+      <p class="id-line"><span class="lbl">Call · Llamar</span><strong>(415) 942-2233</strong></p>
+      <p class="id-line"><span class="lbl">Email · Correo</span><strong>websites@intellecttheory.com</strong></p>
+      <div class="hr"></div>
+      <p class="menu-lbl">Menu · Menú</p>
+      <nav aria-label="Contact">
+        <a class="btn call" href="tel:+14159422233">📞 Call · Llamar<br><strong>(415) 942-2233</strong></a>
+        <a class="btn" href="sms:+14159422233">💬 Text · Mensaje de texto</a>
+        <a class="btn" href="mailto:websites@intellecttheory.com">✉️ Email · Correo<br><strong>websites@intellecttheory.com</strong></a>
+        <a class="btn save" href="card.vcf" download>➕ Save Contact · Guardar Contacto</a>
+      </nav>
+      <p class="info-box"><strong>Free preview of your website before you pay anything.</strong><br>Vista previa gratis de su sitio antes de pagar.<br>Builds $800–$1,300 · Care plans from $39/mo</p>
+    </main>
+
+    <aside class="panel panel-2">
+      <p class="p2-kicker">The Details · Información</p>
+      <h2 class="serif">From first call to launch, one person builds your site.</h2>
+      <p>Websites for local businesses, in English and Spanish. You see a free preview first, and you pay nothing until you like what you see.<br><br>Sitios web para negocios locales, en inglés y español. Primero ve una vista previa gratis, y no paga nada hasta que le guste lo que ve.</p>
+      <div class="p2-box"><strong>What you get · Lo que recibe</strong>
+        <ul>
+          <li>A site built around your business</li>
+          <li>Your own domain name</li>
+          <li>Care plans from $39/mo, cancel anytime</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </body>
 </html>
