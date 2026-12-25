@@ -64,3 +64,8 @@ I don&apos;t know if all dogs go to heaven. But I know one did today. Rest easy,
 <figure class="photo-side photo-finale">
 <img loading="lazy" decoding="async" width="1206" height="1608" src="../images/optimized/brady-grass-800.webp" alt="Brady lying in the grass, looking up at the sky">
 </figure>
+
+<blockquote style="clear:both;max-width:620px;margin:2.75rem auto 1rem;padding:1.75rem 1.5rem 1.25rem;text-align:center;border-top:2px solid #AED6C9;border-bottom:2px solid #AED6C9;">
+<p style="font-size:1.22rem;font-style:italic;line-height:1.65;margin:0;">It came to me that every time I lose a dog they take a piece of my heart with them, and every new dog who comes into my life gifts me with a piece of their heart. If I live long enough, all the components of my heart will be dog, and I will become as generous and loving as they are.</p>
+<cite style="display:block;margin-top:0.9rem;font-size:0.92rem;font-style:normal;letter-spacing:0.04em;">~ Anonymous ~</cite>
+</blockquote>
